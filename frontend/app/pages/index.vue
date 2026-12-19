@@ -1,10 +1,75 @@
+<script setup lang="ts">
+import { landingQuery } from '~/queries/landing'
+
+const { data } = await useSanityQuery(landingQuery)
+const { data: settings } = await useSiteSettings()
+
+const homepage = computed(() => data.value?.homepage)
+const games = computed(() => data.value?.games ?? [])
+const matches = computed(() => data.value?.matches ?? [])
+const news = computed(() => data.value?.news ?? [])
+
+const nextMatch = computed(() => matches.value[0])
+/** Le bandeau reprend les accroches, puis le nom de chaque jeu. */
+const bandWords = computed(() => [
+  ...(homepage.value?.hero?.bandWords ?? []),
+  ...games.value.map(game => game.name),
+])
+
+useHead({
+  title: () => settings.value?.defaultSeo?.title ?? 'Unified Champions Club',
+})
+</script>
+
 <template>
-  <main class="section">
-    <h1 class="big text-7xl">
-      Unified Champions Club
-    </h1>
-    <p class="thin mt-4 text-3xl text-lilac">
-      Le site arrive.
-    </p>
-  </main>
+  <div>
+    <Hero
+      v-if="homepage?.hero"
+      :hero="homepage.hero"
+      :next-match="nextMatch"
+      :twitch-url="settings?.twitchUrl"
+    />
+    <Band :words="bandWords" />
+
+    <main id="content">
+      <template
+        v-for="section in homepage?.sectionOrder"
+        :key="section"
+      >
+        <News
+          v-if="section === 'news'"
+          :content="homepage?.newsSection ?? null"
+          :entries="news"
+          :fallback-url="settings?.discordUrl ?? ''"
+        />
+        <Teams
+          v-else-if="section === 'teams'"
+          :title="homepage?.teamsHeading?.title ?? ''"
+          :accent="homepage?.teamsHeading?.accent"
+          :subtitle="homepage?.teamsSubtitle"
+          :note="homepage?.teamsNote"
+          :games="games"
+          :matches="matches"
+        />
+        <GameDay
+          v-else-if="section === 'gameDay'"
+          :content="homepage?.gameDay ?? null"
+          :matches="matches"
+          :twitch-url="settings?.twitchUrl"
+        />
+        <Club
+          v-else-if="section === 'club' && homepage?.club"
+          :content="homepage.club"
+          :stats="homepage.stats ?? []"
+          :games-count="games.length"
+        />
+        <Join
+          v-else-if="section === 'join' && homepage?.join"
+          :content="homepage.join"
+          :discord-url="settings?.discordUrl"
+          :instagram-url="settings?.instagramUrl"
+        />
+      </template>
+    </main>
+  </div>
 </template>
