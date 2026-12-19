@@ -1,0 +1,45 @@
+/* Autres jeux : trois par ligne au plus, la dernière ligne occupe la largeur. */
+.others {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+
+.others a {
+  flex: 1 1 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 30px var(--gutter);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: clamp(24px, 3vw, 44px);
+  line-height: 1;
+  background: linear-gradient(var(--hot), var(--hot)) 0 100% / 100% 0 no-repeat;
+  transition: background-size .35s;
+}
+
+.others a:hover,
+.others a:focus-visible {
+  background-size: 100% 100%;
+  color: var(--ink);
+}
+
+.others .ico {
+  width: 30px;
+  height: 30px;
+  transition: translate .3s;
+}
+
+.others a:hover .ico {
+  translate: 6px 0;
+}
+
+@media (min-width: 860px) {
+  .others a {
+    flex-basis: 30%;
+  }
+}
