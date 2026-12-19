@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * En-tête flottant. Sur la landing il porte le menu mobile et ramène en haut de
- * page ; ailleurs, le lion ramène à l'accueil.
+ * En-tête flottant. Sur la landing il porte les ancres, le menu mobile et ramène
+ * en haut de page ; ailleurs, seuls le logo et le lion, qui ramènent à l'accueil.
  */
 defineProps<{ home?: boolean }>()
 </script>
@@ -12,14 +12,16 @@ defineProps<{ home?: boolean }>()
     :aria-label="home ? 'Navigation principale' : 'Navigation'"
   >
     <Brand />
-    <NuxtLink
-      v-for="link in navigationLinks"
-      :key="link.hash"
-      class="link"
-      :to="`/${link.hash}`"
-    >
-      {{ link.label }}
-    </NuxtLink>
+    <template v-if="home">
+      <NuxtLink
+        v-for="link in navigationLinks"
+        :key="link.hash"
+        class="link"
+        :to="`/${link.hash}`"
+      >
+        {{ link.label }}
+      </NuxtLink>
+    </template>
     <MobileMenu v-if="home" />
     <NuxtLink
       class="chip"
