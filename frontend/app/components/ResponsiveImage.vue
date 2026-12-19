@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stegaClean } from '@sanity/client/stega'
 import type { ImageField } from '~/types/content'
 
 const props = withDefaults(defineProps<{
@@ -26,7 +27,7 @@ const focus = computed(() => focusPosition(props.image?.hotspot))
     :sizes="sizes"
     :width="source.width"
     :height="source.height"
-    :alt="alt ?? image?.alt ?? ''"
+    :alt="stegaClean(alt ?? image?.alt ?? '')"
     :loading="loading"
     :style="focus ? { '--focus': focus } : undefined"
     decoding="async"

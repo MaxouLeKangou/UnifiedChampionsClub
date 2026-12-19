@@ -7,7 +7,7 @@ const props = defineProps<{
   twitchUrl?: string | null
 }>()
 
-const words = computed(() => (props.content?.title || 'Game day').split(/\s+/))
+const words = computed(() => splitWords(props.content?.title || 'Game day'))
 const size = computed(() => titleSize(words.value, 31))
 const schedule = computed(() => nextMatchPerGame(props.matches))
 const ResponsiveImage = resolveComponent('ResponsiveImage')

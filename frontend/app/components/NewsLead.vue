@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stegaClean } from '@sanity/client/stega'
 import type { NewsEntry } from '~/types/content'
 
 const props = defineProps<{
@@ -30,8 +31,8 @@ const when = computed(() => {
       aria-hidden="true"
     >{{ entry.handTag }}</span>
     <p class="kind">
-      <UcIcon :name="newsKinds[entry.kind].icon" />
-      {{ newsKinds[entry.kind].label }}
+      <UcIcon :name="newsKinds[stegaClean(entry.kind)].icon" />
+      {{ newsKinds[stegaClean(entry.kind)].label }}
       <em class="status">{{ newsStatuses[entry.status] }}</em>
     </p>
     <h3

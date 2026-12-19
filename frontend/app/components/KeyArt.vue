@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stegaClean } from '@sanity/client/stega'
 import type { GamePageContent } from '~/types/content'
 
 /** Visuel d'en-tête d'un jeu : une fenêtre oblique devant la scène floutée. */
@@ -6,7 +7,7 @@ const props = defineProps<{ game: GamePageContent }>()
 
 const label = computed(() => {
   const alt = props.game.keyVisual?.alt
-  return alt ? `Visuel ${props.game.name} : ${alt}` : `Visuel ${props.game.name}`
+  return stegaClean(alt ? `Visuel ${props.game.name} : ${alt}` : `Visuel ${props.game.name}`)
 })
 
 const focus = computed(() => ({

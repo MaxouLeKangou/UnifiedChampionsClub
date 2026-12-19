@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stegaClean } from '@sanity/client/stega'
 import type { GamePageContent } from '~/types/content'
 
 const props = defineProps<{
@@ -16,7 +17,7 @@ useFit(heading)
 <template>
   <header
     class="t-hero"
-    :data-theme="game.tone === 'paper' ? 'light' : 'dark'"
+    :data-theme="stegaClean(game.tone) === 'paper' ? 'light' : 'dark'"
   >
     <SiteNav />
     <b

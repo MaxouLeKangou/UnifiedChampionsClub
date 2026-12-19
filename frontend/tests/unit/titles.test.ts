@@ -33,6 +33,19 @@ describe('titleSize', () => {
   })
 })
 
+describe('titres en aperçu', () => {
+  // Suite de caractères invisibles, comme celles que l’aperçu ajoute aux textes.
+  const hidden = '\u200B\u200C\u200D\uFEFF'.repeat(40)
+
+  it('ne les compte pas dans la taille', () => {
+    expect(titleSize([`Valorant${hidden}`], 31)).toBe(titleSize(['Valorant'], 31))
+  })
+
+  it('ne les compte pas pour équilibrer les lignes', () => {
+    expect(splitTitle(`League of Legends${hidden}`).map(line => line.replace(hidden, ''))).toEqual(['League of', 'Legends'])
+  })
+})
+
 describe('fittedSize', () => {
   it('ne touche pas un titre qui tient', () => {
     expect(fittedSize(40, 300, 280)).toBe(40)

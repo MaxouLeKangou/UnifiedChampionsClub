@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stegaClean } from '@sanity/client/stega'
 import type { ImageField } from '~/types/content'
 
 /**
@@ -52,7 +53,7 @@ useHead({
       :sizes="sizes"
       :width="narrow.width"
       :height="narrow.height"
-      :alt="alt ?? desktop?.alt ?? ''"
+      :alt="stegaClean(alt ?? desktop?.alt ?? '')"
       :loading="priority ? 'eager' : 'lazy'"
       :fetchpriority="priority ? 'high' : undefined"
       :style="focus ? { '--focus': focus } : undefined"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stegaClean } from '@sanity/client/stega'
 import type { GameCard, UpcomingMatch } from '~/types/content'
 
 const props = defineProps<{
@@ -21,7 +22,7 @@ const squadNames = computed(() => props.game.squads.map(squad => squad.name).joi
     type="card"
     :delay="delay"
     class="poster"
-    :class="game.tone"
+    :class="stegaClean(game.tone)"
     :to="`/teams/${game.slug}`"
     :aria-label="`Voir l’équipe ${game.name}`"
     :aria-describedby="describedBy"

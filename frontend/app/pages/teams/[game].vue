@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stegaClean } from '@sanity/client/stega'
 import { gamePageQuery } from '~/queries/game'
 
 const route = useRoute()
@@ -13,13 +14,13 @@ const current = computed(() => data.value?.game ?? game)
 
 const rank = (index: number) => (current.value.squads.length > 1 ? `Équipe ${index + 1}` : 'Équipe unique')
 
-useHead({ title: () => `${current.value.name} · Unified Champions Club` })
+useHead({ title: () => `${stegaClean(current.value.name)} · Unified Champions Club` })
 </script>
 
 <template>
   <div
     class="team"
-    :class="current.tone"
+    :class="stegaClean(current.tone)"
   >
     <TeamHero
       :game="current"

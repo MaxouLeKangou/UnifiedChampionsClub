@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stegaClean } from '@sanity/client/stega'
 import { landingQuery } from '~/queries/landing'
 
 const { data } = await useSanityQuery(landingQuery)
@@ -9,6 +10,8 @@ const games = computed(() => data.value?.games ?? [])
 const matches = computed(() => data.value?.matches ?? [])
 const news = computed(() => data.value?.news ?? [])
 
+/** L’ordre des sections se compare : sans les caractères invisibles de l’aperçu. */
+const sections = computed(() => stegaClean(homepage.value?.sectionOrder ?? []))
 const nextMatch = computed(() => matches.value[0])
 /** Le bandeau reprend les accroches, puis le nom de chaque jeu. */
 const bandWords = computed(() => [
@@ -17,7 +20,7 @@ const bandWords = computed(() => [
 ])
 
 useHead({
-  title: () => settings.value?.defaultSeo?.title ?? 'Unified Champions Club',
+  title: () => stegaClean(settings.value?.defaultSeo?.title) ?? 'Unified Champions Club',
 })
 </script>
 
@@ -33,7 +36,7 @@ useHead({
 
     <main id="content">
       <template
-        v-for="section in homepage?.sectionOrder"
+        v-for="section in sections"
         :key="section"
       >
         <News

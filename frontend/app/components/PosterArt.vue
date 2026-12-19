@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stegaClean } from '@sanity/client/stega'
 import type { GameCard } from '~/types/content'
 
 /** Affiche d'un jeu : décor, mot vertical, sujet détouré et tag, à des profondeurs différentes. */
@@ -36,7 +37,7 @@ useFit(title)
       />
       <b
         class="word"
-        :data-side="game.wordSide"
+        :data-side="stegaClean(game.wordSide)"
         :style="{ '--word-scale': game.wordScale }"
         aria-hidden="true"
       >{{ game.verticalWord }}</b>
@@ -65,7 +66,7 @@ useFit(title)
     </div>
     <span
       class="tag"
-      :data-position="game.tagPosition"
+      :data-position="stegaClean(game.tagPosition)"
       aria-hidden="true"
     >{{ game.handTag }}</span>
     <span
