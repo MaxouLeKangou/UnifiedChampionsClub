@@ -44,6 +44,37 @@ Le jeu de données est partagé par tous les environnements : publier dans le St
 
 La commande `seed` remplace les documents d'exemple : ne pas la lancer sur un contenu déjà modifié par le club.
 
+### Mise à jour du site après une publication
+
+Les pages sont mises en cache (une heure en production). Un webhook Sanity les régénère dès la publication. À créer dans [sanity.io/manage](https://www.sanity.io/manage), API puis Webhooks :
+
+| Réglage | Valeur |
+|---|---|
+| URL | `https://<domaine du site>/api/revalidate` |
+| Jeu de données | `production` |
+| Déclencheurs | création, modification, suppression |
+| Filtre | `_type in ["game","squad","player","match","news","product","legalPage","siteSettings","homepage"]` |
+| Projection | `{_type, "slug": slug.current}` |
+| Méthode | `POST`, sans les brouillons |
+| Secret | la valeur de `NUXT_SANITY_WEBHOOK_SECRET` |
+
+L'hébergeur doit connaître `BYPASS_TOKEN` (32 caractères au moins).
+
+### Aperçu des brouillons
+
+L'outil « Aperçu » du Studio affiche le site avec les modifications non publiées. Il n'existe qu'en production, et en local pour le développer.
+
+En production :
+
+1. créer un jeton Sanity de rôle « Viewer » et le mettre dans `NUXT_SANITY_VISUAL_EDITING_TOKEN` ;
+2. renseigner `NUXT_PUBLIC_SANITY_VISUAL_EDITING_STUDIO_URL` (adresse du Studio) et `BYPASS_TOKEN` ;
+3. autoriser le domaine du site dans les origines CORS du projet Sanity, avec identifiants ;
+4. mettre `SANITY_STUDIO_PREVIEW_URL` (adresse du site) dans `studio/.env`, puis `pnpm studioDeploy`.
+
+En local : les mêmes variables dans `frontend/.env`, avec `http://localhost:3333` pour le Studio, puis `pnpm dev` et `pnpm studioDev`.
+
+Sans les trois variables, l'aperçu est désactivé et le site se comporte normalement.
+
 ## Contribuer
 
 - `main` est la production, `staging` la branche de développement. Personne ne pousse directement sur l'une ou l'autre.
