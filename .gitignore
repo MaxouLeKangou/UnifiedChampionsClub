@@ -18,5 +18,8 @@ dist/
 .DS_Store
 *.log
 
+# Cache du Studio
+.sanity/
+
 # Schéma extrait pour la génération de types
 schema.json

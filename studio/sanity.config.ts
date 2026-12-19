@@ -1,7 +1,9 @@
 import { defineConfig } from 'sanity'
+import { presentationTool } from 'sanity/presentation'
 import { structureTool } from 'sanity/structure'
 
 import { dataset, projectId } from './env'
+import { presentationOptions } from './presentation'
 import { schemaTypes } from './schemaTypes'
 import { singletonTypes, structure } from './structure'
 
@@ -10,7 +12,7 @@ export default defineConfig({
   title: 'Unified Champions Club',
   projectId,
   dataset,
-  plugins: [structureTool({ structure })],
+  plugins: [structureTool({ structure }), presentationTool(presentationOptions)],
   schema: {
     types: schemaTypes,
     // Les documents uniques et les pages légales ne se créent pas depuis le menu « + ».
