@@ -16,6 +16,7 @@
     "testE2e": "pnpm --filter frontend run testE2e",
     "studioDev": "pnpm --filter studio run dev",
     "studioDeploy": "pnpm --filter studio run deploy",
+    "typegen": "pnpm --filter studio run typegen",
     "newBranch": "git fetch origin --prune && git switch staging && git pull --ff-only && git switch -c",
     "prepare": "husky"
   },

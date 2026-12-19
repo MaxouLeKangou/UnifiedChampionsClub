@@ -17,3 +17,6 @@ dist/
 # Divers
 .DS_Store
 *.log
+
+# Schéma extrait pour la génération de types
+schema.json
