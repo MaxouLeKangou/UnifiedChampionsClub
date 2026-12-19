@@ -12,6 +12,7 @@
 @import "./layers/news.css" layer(components);
 @import "./layers/poster.css" layer(components);
 @import "./layers/gameday.css" layer(components);
+@import "./layers/club.css" layer(components);
 
 /* Points de rupture du club : mobile first, variantes sm: md: lg: xl: seulement. */
 @theme {
