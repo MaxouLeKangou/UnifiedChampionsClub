@@ -30,10 +30,6 @@ button {
   outline-color: var(--violet-text);
 }
 
-html.menu-open body {
-  overflow: hidden;
-}
-
 /* Lenis (Locomotive Scroll) fait le lissage : le navigateur ne doit pas ajouter le sien. */
 html.lenis {
   scroll-behavior: auto;

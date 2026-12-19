@@ -6,7 +6,7 @@ import { iconId, iconNames } from './config/icons'
 assertDeployVariables()
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon', '@nuxt/image', '@nuxtjs/sanity'],
+  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon', '@nuxt/image', '@nuxtjs/sanity', 'reka-ui/nuxt'],
 
   devtools: { enabled: true },
 

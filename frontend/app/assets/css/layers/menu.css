@@ -1,0 +1,113 @@
+/* Menu mobile : volet plein écran. Il n'est monté que lorsqu'il est ouvert. */
+.menu {
+  display: grid;
+  place-items: center;
+  width: var(--chip-w);
+  height: var(--chip-h);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.menu .ico {
+  width: 26px;
+  height: 26px;
+}
+
+/* La page ne défile pas sous le volet. */
+html:has(.sheet[data-state="open"]) {
+  overflow: hidden;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: var(--s4) var(--gutter) var(--s6);
+  background: var(--ink);
+}
+
+.sheet[data-state="open"] {
+  animation: sheet-down .5s var(--ease-io);
+}
+
+.sheet[data-state="closed"] {
+  animation: sheet-up .5s var(--ease-io) forwards;
+}
+
+.sheet .menu {
+  flex: none;
+  align-self: flex-end;
+  background: var(--hot-fill);
+}
+
+.sheet nav {
+  display: grid;
+  gap: var(--s2);
+  margin: auto 0;
+}
+
+.sheet nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--s2) var(--gutter);
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(44px, 15vw, 84px);
+  background: linear-gradient(var(--hot), var(--hot)) 0 0 / 0 100% no-repeat;
+  transition: background-size .22s var(--ease), color .22s;
+}
+
+.sheet nav a.tap {
+  background-size: 100% 100%;
+  color: var(--ink);
+}
+
+.sheet nav a .ico {
+  width: .5em;
+  height: .5em;
+  color: var(--hot);
+}
+
+.sheet nav a.tap .ico {
+  color: var(--ink);
+}
+
+.sheet .btn {
+  justify-content: center;
+}
+
+/* Les liens montent l'un après l'autre quand le volet descend. */
+.sheet nav a,
+.sheet .btn {
+  animation: sheet-link .6s var(--ease) calc(.28s + var(--i, 0) * .06s) backwards;
+}
+
+@keyframes sheet-down {
+  from {
+    translate: 0 -102%;
+  }
+}
+
+@keyframes sheet-up {
+  to {
+    translate: 0 -102%;
+  }
+}
+
+@keyframes sheet-link {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@media (min-width: 860px) {
+  .menu,
+  .sheet {
+    display: none;
+  }
+}
