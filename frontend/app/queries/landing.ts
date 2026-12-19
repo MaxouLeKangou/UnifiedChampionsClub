@@ -28,7 +28,7 @@ export const landingQuery = defineQuery(`{
     teamsHeading{ ${headingFields} },
     teamsSubtitle,
     teamsNote,
-    shopSection{ ${headingFields}, subtitle, note },
+    shopSection{ ${headingFields}, subtitle, note, announcement },
     gameDay{ "title": coalesce(title, ""), tagline, handTag, image${imageFields} },
     club{ ${headingFields}, "paragraphs": coalesce(paragraphs, []), caption, image${imageFields} },
     "stats": coalesce(stats[]{ _key, "source": coalesce(source, "manual"), value, "label": coalesce(label, ""), "icon": coalesce(icon, "trophy") }, []),
@@ -71,5 +71,5 @@ export const landingQuery = defineQuery(`{
     "gameId": squad->game._ref,
     "gameName": coalesce(squad->game->name, "")
   },
-  "products": *[_type == "product" && defined(slug.current)] | order(orderRank){ ${productFields} }
+  "products": *[$shopEnabled && _type == "product" && defined(slug.current)] | order(orderRank){ ${productFields} }
 }`)

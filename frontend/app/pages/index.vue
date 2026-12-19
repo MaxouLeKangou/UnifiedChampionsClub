@@ -2,7 +2,9 @@
 import { stegaClean } from '@sanity/client/stega'
 import { landingQuery } from '~/queries/landing'
 
-const { data } = await useSanityQuery(landingQuery)
+// Boutique fermée : ses produits ne sont même pas envoyés au navigateur.
+const shopEnabled = useShopEnabled()
+const { data } = await useSanityQuery(landingQuery, { shopEnabled })
 const { data: settings } = await useSiteSettings()
 
 const homepage = computed(() => data.value?.homepage)
@@ -54,6 +56,13 @@ useHead({
           :note="homepage?.teamsNote"
           :games="games"
           :matches="matches"
+        />
+        <Shop
+          v-else-if="section === 'shop' && shopEnabled"
+          :content="homepage?.shopSection ?? null"
+          :products="data?.products ?? []"
+          :opening-date="settings?.shopOpeningDate"
+          :discord-url="settings?.discordUrl"
         />
         <GameDay
           v-else-if="section === 'gameDay'"

@@ -43,6 +43,7 @@ export const homepage = {
     title: 'boutique',
     accent: 'La',
     subtitle: 'Porte les couleurs.',
+    announcement: 'maillots, hoodies, goodies',
     note: 'Concept : photos de studio avec mannequins pour montrer l’ambiance. Mannequins et vêtements sont d’illustration (seul le lion est celui du club) : un vrai shooting les remplacera.',
   },
   gameDay: { title: 'Game day', tagline: 'Viens crier avec nous.', handTag: 'c’est ce soir' },

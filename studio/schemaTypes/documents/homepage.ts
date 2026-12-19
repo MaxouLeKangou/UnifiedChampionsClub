@@ -101,6 +101,7 @@ export const homepage = defineType({
         ...headingFields({ title: 'boutique', accent: 'La' }),
         defineField({ name: 'subtitle', title: 'Sous-titre', type: 'string' }),
         noteField,
+        defineField({ name: 'announcement', title: 'Annonce d’ouverture', description: 'Suit la date d’ouverture. Exemple : « maillots, hoodies, goodies ».', type: 'string' }),
       ],
     }),
     defineField({
