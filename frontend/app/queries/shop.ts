@@ -7,7 +7,9 @@ export const productsQuery = defineQuery(`{
   "shopSection": *[_id == "homepage"][0].shopSection{
     "title": coalesce(title, ""),
     "accent": coalesce(accent, ""),
-    subtitle
+    subtitle,
+    note,
+    announcement
   }
 }`)
 

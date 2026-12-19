@@ -1,0 +1,20 @@
+/* Bandeau sombre des pages sans visuel (boutique, pages légales). */
+.page-head {
+  position: relative;
+  padding: calc(var(--s9) + var(--s7)) var(--gutter) var(--s7) calc(var(--gutter) + var(--edge));
+  background: var(--ink);
+}
+
+.page-head h1 {
+  font-size: var(--fs-display-md);
+  overflow-wrap: normal;
+}
+
+/* Chaque ligne à sa largeur réelle : useFit réduit le titre s’il dépasse. */
+.page-head h1 > span {
+  width: max-content;
+}
+
+.page-head p {
+  margin-top: var(--s4);
+}
