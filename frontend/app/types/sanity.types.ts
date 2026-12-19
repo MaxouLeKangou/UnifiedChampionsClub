@@ -1063,6 +1063,14 @@ export type ProductQueryResult = {
   } | null;
 } | null;
 
+// Source: ../frontend/app/queries/slugs.ts
+// Variable: pageSlugsQuery
+// Query: {  "games": *[_type == "game" && defined(slug.current)].slug.current,  "products": *[_type == "product" && defined(slug.current)].slug.current}
+export type PageSlugsQueryResult = {
+  games: Array<string>;
+  products: Array<string>;
+};
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -1072,6 +1080,7 @@ declare global {
     '*[_id == "siteSettings"][0]{\n  "discordUrl": coalesce(discordUrl, ""),\n  twitchUrl,\n  instagramUrl,\n  xUrl,\n  contactEmail,\n  "footerText": coalesce(footerText, ""),\n  footerCredits,\n  shopOpeningDate,\n  defaultSeo{ title, description, ogImage{ "asset": asset._ref, crop, hotspot, "alt": coalesce(alt, "") } }\n}': SettingsQueryResult;
     '{\n  "products": *[_type == "product" && defined(slug.current)] | order(orderRank){ \n  _id,\n  "name": coalesce(name, ""),\n  "slug": coalesce(slug.current, ""),\n  "subtitle": coalesce(subtitle, ""),\n  "sizes": coalesce(sizes, []),\n  price,\n  "status": coalesce(status, "soon"),\n  modelPhoto{ "asset": asset._ref, crop, hotspot, "alt": coalesce(alt, "") },\n  detailPhoto{ "asset": asset._ref, crop, hotspot, "alt": coalesce(alt, "") }\n },\n  "shopSection": *[_id == "homepage"][0].shopSection{\n    "title": coalesce(title, ""),\n    "accent": coalesce(accent, ""),\n    subtitle\n  }\n}': ProductsQueryResult;
     '*[_type == "product" && slug.current == $slug][0]{ \n  _id,\n  "name": coalesce(name, ""),\n  "slug": coalesce(slug.current, ""),\n  "subtitle": coalesce(subtitle, ""),\n  "sizes": coalesce(sizes, []),\n  price,\n  "status": coalesce(status, "soon"),\n  modelPhoto{ "asset": asset._ref, crop, hotspot, "alt": coalesce(alt, "") },\n  detailPhoto{ "asset": asset._ref, crop, hotspot, "alt": coalesce(alt, "") }\n }': ProductQueryResult;
+    '{\n  "games": *[_type == "game" && defined(slug.current)].slug.current,\n  "products": *[_type == "product" && defined(slug.current)].slug.current\n}': PageSlugsQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

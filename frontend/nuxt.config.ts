@@ -1,9 +1,12 @@
 import tailwindcss from '@tailwindcss/vite'
 
-import { assertDeployVariables, sanityProject } from './config/environment'
+import { assertDeployVariables, bypassToken, environment, sanityProject } from './config/environment'
 import { iconId, iconNames } from './config/icons'
 
 assertDeployVariables()
+
+/** Pages servies depuis le cache, puis revalidées par le webhook de Sanity. */
+const cached = { isr: environment.isrExpiration }
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon', '@nuxt/image', '@nuxtjs/sanity', 'reka-ui/nuxt'],
@@ -20,7 +23,28 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Secrets du serveur, jamais envoyés au navigateur. Surchargés au démarrage
+  // par les variables NUXT_BYPASS_TOKEN et NUXT_SANITY_WEBHOOK_SECRET.
+  runtimeConfig: {
+    bypassToken,
+    sanityWebhookSecret: '',
+  },
+
+  routeRules: {
+    '/': cached,
+    '/teams/**': cached,
+    '/shop/**': cached,
+    '/legal': cached,
+    '/privacy': cached,
+    '/terms': cached,
+  },
+
   compatibilityDate: '2026-12-01',
+
+  // Le même jeton autorise la revalidation et le contournement du cache.
+  nitro: {
+    vercel: { config: { bypassToken: bypassToken || undefined } },
+  },
 
   vite: {
     plugins: [tailwindcss()],

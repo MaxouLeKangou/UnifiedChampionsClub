@@ -22,14 +22,25 @@ export const sanityProject = {
   apiVersion: '2026-12-01',
 }
 
+/** Jeton partagé par la revalidation du cache et son contournement en aperçu. */
+export const bypassToken = process.env.BYPASS_TOKEN ?? ''
+
 /** Sans ces variables, un déploiement servirait un site vide : on l'arrête au build. */
 const requiredOnDeploy = ['NUXT_PUBLIC_SANITY_PROJECT_ID']
+/** Sans celle-ci, une publication dans Sanity ne mettrait pas les pages à jour. */
+const requiredInProduction = ['BYPASS_TOKEN']
+/** Longueur minimale exigée par l'hébergeur pour le jeton de contournement. */
+const bypassTokenLength = 32
 
 export function assertDeployVariables() {
   if (!vercelEnvironment) return
 
-  const missing = requiredOnDeploy.filter(name => !process.env[name])
+  const required = isProduction ? [...requiredOnDeploy, ...requiredInProduction] : requiredOnDeploy
+  const missing = required.filter(name => !process.env[name])
   if (missing.length > 0) {
     throw new Error(`Variables d'environnement manquantes : ${missing.join(', ')}`)
+  }
+  if (bypassToken && bypassToken.length < bypassTokenLength) {
+    throw new Error(`BYPASS_TOKEN doit compter au moins ${bypassTokenLength} caractères.`)
   }
 }
