@@ -1,7 +1,11 @@
 import tailwindcss from '@tailwindcss/vite'
 
+import { assertDeployVariables, sanityProject } from './config/environment'
+
+assertDeployVariables()
+
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon'],
+  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon', '@nuxt/image', '@nuxtjs/sanity'],
 
   devtools: { enabled: true },
 
@@ -84,5 +88,26 @@ export default defineNuxtConfig({
     fallbackToApi: false,
     serverBundle: { collections: ['heroicons'] },
     clientBundle: { scan: true },
+  },
+
+  // Les images de contenu viennent du CDN de Sanity (recadrage, AVIF ou WebP).
+  image: {
+    provider: 'sanity',
+    sanity: {
+      projectId: sanityProject.projectId,
+      dataset: sanityProject.dataset,
+    },
+    screens: { sm: 560, md: 860, lg: 1100, xl: 1440 },
+    quality: 75,
+  },
+
+  // Contenu publié, sans le CDN de Sanity : après une publication, la
+  // revalidation doit lire la version à jour.
+  sanity: {
+    projectId: sanityProject.projectId,
+    dataset: sanityProject.dataset,
+    apiVersion: sanityProject.apiVersion,
+    useCdn: false,
+    perspective: 'published',
   },
 })

@@ -14,3 +14,22 @@ export const environment = {
    */
   isrExpiration: isProduction ? 3600 : 60,
 }
+
+/** Identifiant du projet et jeu de données Sanity, lus au build. */
+export const sanityProject = {
+  projectId: process.env.NUXT_PUBLIC_SANITY_PROJECT_ID ?? '',
+  dataset: process.env.NUXT_PUBLIC_SANITY_DATASET || 'production',
+  apiVersion: '2026-12-01',
+}
+
+/** Sans ces variables, un déploiement servirait un site vide : on l'arrête au build. */
+const requiredOnDeploy = ['NUXT_PUBLIC_SANITY_PROJECT_ID']
+
+export function assertDeployVariables() {
+  if (!vercelEnvironment) return
+
+  const missing = requiredOnDeploy.filter(name => !process.env[name])
+  if (missing.length > 0) {
+    throw new Error(`Variables d'environnement manquantes : ${missing.join(', ')}`)
+  }
+}
