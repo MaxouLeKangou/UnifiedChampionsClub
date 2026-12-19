@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 import { assertDeployVariables, bypassToken, environment, sanityPreview, sanityProject } from './config/environment'
 import { iconId, iconNames } from './config/icons'
+import { securityHeaders } from './config/securityHeaders'
 
 assertDeployVariables()
 
@@ -10,6 +11,13 @@ const cached = { isr: environment.isrExpiration }
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon', '@nuxt/image', '@nuxtjs/sanity', 'reka-ui/nuxt'],
+
+  // En développement, le rechargement à chaud a besoin de plus de liberté.
+  $production: {
+    routeRules: {
+      '/**': { headers: securityHeaders(sanityPreview?.studioUrl) },
+    },
+  },
 
   devtools: { enabled: true },
 
