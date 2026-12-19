@@ -75,6 +75,32 @@ En local : les mêmes variables dans `frontend/.env`, avec `http://localhost:333
 
 Sans les trois variables, l'aperçu est désactivé et le site se comporte normalement.
 
+## Mise en ligne (Vercel)
+
+Réglages du projet : **Root Directory** `frontend`, branche de production `main`, Node 26 (sinon la LTS la plus récente proposée), domaine de préproduction sur la branche `staging`. Activer Web Analytics dans le projet : la mesure ne tourne qu'en production.
+
+| Variable | Production | Preview (staging et PR) |
+|---|---|---|
+| `NUXT_PUBLIC_SANITY_PROJECT_ID`, `NUXT_PUBLIC_SANITY_DATASET` | oui | oui |
+| `BYPASS_TOKEN` | oui | facultatif |
+| `NUXT_SANITY_WEBHOOK_SECRET` | oui | non |
+| `NUXT_SANITY_VISUAL_EDITING_TOKEN`, `NUXT_PUBLIC_SANITY_VISUAL_EDITING_STUDIO_URL` | oui | non |
+| `NUXT_PUBLIC_SITE_URL` | quand le domaine est connu | non |
+| `NUXT_PUBLIC_ALLOW_INDEXING` | `true` à la bascule du domaine | non |
+| `NUXT_PUBLIC_SHOP_ENABLED` | non, tant que la boutique est fermée | `true` |
+
+## Référencement
+
+Tant que `NUXT_PUBLIC_ALLOW_INDEXING` ne vaut pas `true`, toutes les pages sont en `noindex`. Une page légale dont le texte porte la mention `[FICTIF]` le reste et n'apparaît pas dans `/sitemap.xml`. Chaque jeu peut avoir sa propre image de partage dans le Studio.
+
+## Parcours de fumée
+
+```bash
+pnpm --filter frontend exec playwright install chromium   # la première fois
+pnpm testE2e                                               # construit le site et le sert en local
+BASE_URL=https://<adresse> pnpm testE2e                    # vise un site déjà en ligne
+```
+
 ## Contribuer
 
 - `main` est la production, `staging` la branche de développement. Personne ne pousse directement sur l'une ou l'autre.
