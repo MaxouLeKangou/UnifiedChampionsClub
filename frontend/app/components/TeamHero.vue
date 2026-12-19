@@ -44,11 +44,11 @@ useFit(heading)
         class="t-squads"
       >
         <b>{{ countLabel(game.squads.length, 'équipe') }}</b>
-        <a
+        <NuxtLink
           v-for="squad in game.squads"
           :key="squad._id"
-          :href="`#${squad.slug}`"
-        >{{ squad.prefix }} {{ squad.name }}</a>
+          :to="{ hash: `#${squad.slug}` }"
+        >{{ squad.prefix }} {{ squad.name }}</NuxtLink>
       </p>
       <div class="t-btns">
         <Button
