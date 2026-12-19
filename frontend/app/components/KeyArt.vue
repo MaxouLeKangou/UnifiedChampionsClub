@@ -14,10 +14,17 @@ const focus = computed(() => ({
   '--focus-x': `${props.game.keyArtFocus.x}%`,
   '--focus-y': `${props.game.keyArtFocus.y}%`,
 }))
+
+const root = useTemplateRef<HTMLElement>('root')
+usePointerShift(root, (element) => {
+  const header = element.closest<HTMLElement>('.t-hero')
+  return header ? { listen: header, measure: header, apply: element } : undefined
+})
 </script>
 
 <template>
   <div
+    ref="root"
     class="keyart"
     role="img"
     :aria-label="label"

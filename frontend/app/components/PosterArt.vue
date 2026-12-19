@@ -16,10 +16,19 @@ const nameSize = computed(() => titleSize(lines.value, 31))
 
 const title = useTemplateRef<HTMLElement>('title')
 useFit(title)
+
+const art = useTemplateRef<HTMLElement>('art')
+usePointerShift(art, (element) => {
+  const poster = element.closest<HTMLElement>('.poster')
+  return poster ? { listen: poster, measure: element, apply: poster } : undefined
+})
 </script>
 
 <template>
-  <div class="art">
+  <div
+    ref="art"
+    class="art"
+  >
     <div class="win">
       <ResponsiveImage
         class="bg"
