@@ -1,0 +1,10 @@
+packages:
+  - frontend
+  - studio
+
+# pnpm bloque les scripts d'installation par défaut : seuls ceux-ci sont autorisés.
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild
+  - sharp
+  - unrs-resolver

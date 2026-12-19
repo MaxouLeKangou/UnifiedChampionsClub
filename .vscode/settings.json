@@ -1,0 +1,6 @@
+{
+  "git.autofetch": true,
+  "git.pruneOnFetch": true,
+  "eslint.workingDirectories": ["frontend", "studio"],
+  "typescript.tsdk": "frontend/node_modules/typescript/lib"
+}

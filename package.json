@@ -1,0 +1,28 @@
+{
+  "name": "unified-champions-club",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "pnpm --filter frontend run dev",
+    "build": "pnpm --filter frontend run build",
+    "preview": "pnpm --filter frontend run preview",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "testE2e": "pnpm --filter frontend run testE2e",
+    "studioDev": "pnpm --filter studio run dev",
+    "studioDeploy": "pnpm --filter studio run deploy",
+    "newBranch": "git fetch origin --prune && git switch staging && git pull --ff-only && git switch -c",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0"
+  }
+}
