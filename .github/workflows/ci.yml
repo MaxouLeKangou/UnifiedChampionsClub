@@ -1,0 +1,31 @@
+# CI volontairement très simple : un seul job, uniquement sur les PR vers staging.
+# Le build est fait par Vercel ; Playwright se lance à la main (pnpm testE2e).
+# Le nom du job (« checks ») est celui du check exigé par le ruleset de staging.
+name: ci
+
+on:
+  pull_request:
+    branches: [staging]
+
+concurrency:
+  group: ci-${{ github.head_ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # lit la version dans le champ packageManager
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test

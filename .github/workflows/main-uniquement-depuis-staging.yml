@@ -1,0 +1,29 @@
+# `main` ne reçoit que la branche `staging`.
+# Le job est ignoré (donc gratuit) quand la PR vient bien de `staging` ;
+# sinon il ferme la PR et échoue (le check « source-branch » devient rouge).
+# Le ruleset de `main` exige ce check (« source-branch »). Un job ignoré compte comme réussi.
+# Note : sur une PR venant d'un fork, le jeton est en lecture seule et la PR ne peut pas être fermée ;
+# le check échoue quand même et la fusion reste bloquée par le ruleset.
+name: main-uniquement-depuis-staging
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  source-branch:
+    if: github.head_ref != 'staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Refuser la PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr close "$PR_URL" --comment "main ne reçoit que des PR depuis staging. Rouvre cette PR vers staging, puis publie avec une PR staging vers main."
+          exit 1
