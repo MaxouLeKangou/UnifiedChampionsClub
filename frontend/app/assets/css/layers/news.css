@@ -1,0 +1,245 @@
+/* Actus : une à la une et une liste. */
+.news__grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+.news .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.news .kind .ico {
+  width: 18px;
+  height: 18px;
+  color: var(--violet-text);
+}
+
+.status {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 4px 10px;
+  background: var(--hot);
+  color: var(--ink);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.news__lead {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s4);
+  padding: var(--s6) var(--s5) var(--s5);
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 100% 0, var(--hot-deep), transparent 60%), var(--ink);
+  color: var(--paper);
+}
+
+.news__lead .kind {
+  color: var(--lilac);
+}
+
+.news__lead .kind .ico {
+  color: var(--hot);
+}
+
+.news__lead .kind .status {
+  margin-left: 6px;
+}
+
+.news__lead .tag {
+  order: 2;
+  align-self: flex-end;
+  margin-top: calc(-1 * var(--s3));
+  rotate: -4deg;
+  font-size: clamp(26px, 9cqw, 44px);
+  color: var(--hot);
+}
+
+.news__lead h3 {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--s5);
+  font-size: clamp(34px, var(--title-size, 15cqw), 96px);
+}
+
+.news__lead h3 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.news__lead h3 span:last-child {
+  color: var(--hot);
+}
+
+.news__lead .when,
+.news__lead .text,
+.news__lead .btn {
+  order: 3;
+}
+
+.news__lead .when {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--lilac);
+}
+
+.news__lead .when .ico {
+  width: 18px;
+  height: 18px;
+}
+
+.news__lead .text {
+  max-width: 46ch;
+  color: var(--soft);
+}
+
+.news__list li {
+  border-top: 2px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) 0 0 / 0 100% no-repeat;
+  transition: background-size .35s var(--ease), color .25s;
+}
+
+.news__list li:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+.news__list li:hover {
+  background-size: 100% 100%;
+  color: var(--paper);
+}
+
+.news__list a {
+  display: grid;
+  grid-template-columns: clamp(56px, 16vw, 84px) minmax(0, 1fr) auto;
+  grid-template-areas: "date body go" "date chip chip";
+  gap: var(--s2) var(--s4);
+  align-items: center;
+  padding: var(--s4) var(--s3);
+  min-height: 44px;
+}
+
+.news__list time {
+  grid-area: date;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.news__list time .label {
+  font-size: clamp(40px, 11vw, 64px);
+}
+
+.news__list time span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted-on-paper);
+}
+
+.news__list p {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.news__list p .label {
+  font-size: clamp(22px, 6vw, 32px);
+  line-height: 1.02;
+  hyphens: none;
+}
+
+.news__list li:hover .kind .ico {
+  color: var(--hot);
+}
+
+.news__list li:hover time span {
+  color: var(--lilac);
+}
+
+.news__list .status {
+  grid-area: chip;
+  justify-self: start;
+}
+
+.news__list .go {
+  grid-area: go;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  translate: -6px 6px;
+  transition: opacity .25s, translate .3s;
+}
+
+.news__list li:hover .go,
+.news__list a:focus-visible .go {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.news__list a:focus-visible {
+  outline-color: var(--hot);
+}
+
+@media (hover: none) {
+  .news__list .go {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (min-width: 560px) {
+  .news__lead .tag {
+    position: absolute;
+    right: var(--s5);
+    top: var(--s5);
+    margin: 0;
+    rotate: 6deg;
+  }
+
+  .news__list a {
+    grid-template-areas: "date body chip go";
+    grid-template-columns: clamp(70px, 12vw, 92px) minmax(0, 1fr) auto 22px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .news__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .news__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .news__list li {
+    flex: 1;
+    display: flex;
+  }
+
+  .news__list li a {
+    flex: 1;
+    grid-template-areas: "date body go" "date chip chip";
+    grid-template-columns: 84px minmax(0, 1fr) 22px;
+  }
+}

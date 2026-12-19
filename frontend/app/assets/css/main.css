@@ -9,6 +9,7 @@
 @import "./layers/menu.css" layer(components);
 @import "./layers/hero.css" layer(components);
 @import "./layers/band.css" layer(components);
+@import "./layers/news.css" layer(components);
 
 /* Points de rupture du club : mobile first, variantes sm: md: lg: xl: seulement. */
 @theme {
