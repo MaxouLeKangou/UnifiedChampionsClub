@@ -10,6 +10,7 @@ const duration = 3800
 
 const preview = usePreview()
 const motion = useMotion()
+const route = useRoute()
 
 // Uniquement au premier affichage, jamais en revenant sur la landing.
 const isShown = ref(!preview.value && (import.meta.server || Boolean(useNuxtApp().isHydrating)))
@@ -40,6 +41,11 @@ onMounted(() => {
   }
   motion?.hold('intro')
   timer = setTimeout(finish, duration)
+})
+
+// Un lien suivi pendant l'entrée la termine : la page doit y répondre tout de suite.
+watch(() => route.hash, (hash) => {
+  if (hash && hash !== '#top') finish()
 })
 
 onBeforeUnmount(finish)

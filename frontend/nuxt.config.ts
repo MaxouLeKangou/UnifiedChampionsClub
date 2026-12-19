@@ -18,8 +18,9 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'fr' },
       meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/logos/lion-violet.svg' }],
-      // Avant le premier affichage : une intro déjà vue ne doit pas clignoter.
-      script: [{ innerHTML: 'try{sessionStorage.getItem(\'ucIntro\')&&document.documentElement.classList.add(\'seen\')}catch(e){}' }],
+      // Avant le premier affichage, pour éviter un clignotement : pas d'intro si
+      // elle a déjà été vue, ni quand le lien mène à une section de la page.
+      script: [{ innerHTML: 'try{(location.hash&&location.hash!==\'#top\'||sessionStorage.getItem(\'ucIntro\'))&&document.documentElement.classList.add(\'seen\')}catch(e){}' }],
     },
   },
 
