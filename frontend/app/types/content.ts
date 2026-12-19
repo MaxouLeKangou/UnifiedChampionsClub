@@ -8,7 +8,7 @@ export type JoinContent = NonNullable<HomepageContent['join']>
 export type GameDayContent = NonNullable<HomepageContent['gameDay']>
 export type NewsSectionContent = NonNullable<HomepageContent['newsSection']>
 export type ShopSectionContent = NonNullable<HomepageContent['shopSection']>
-export type Product = LandingQueryResult['products'][number]
+export type ProductContent = LandingQueryResult['products'][number]
 export type StatContent = HomepageContent['stats'][number]
 
 export type GameCard = LandingQueryResult['games'][number]

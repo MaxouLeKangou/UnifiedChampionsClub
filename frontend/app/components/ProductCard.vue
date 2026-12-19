@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { stegaClean } from '@sanity/client/stega'
-import type { Product } from '~/types/content'
+import type { ProductContent } from '~/types/content'
 
 const props = defineProps<{
-  product: Product
+  product: ProductContent
   delay?: number
   /** Niveau du titre : « h2 » quand la grille suit directement le titre de la page. */
   heading?: 'h2' | 'h3'

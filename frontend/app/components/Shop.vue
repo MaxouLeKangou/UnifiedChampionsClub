@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { Product, ShopSectionContent } from '~/types/content'
+import type { ProductContent, ShopSectionContent } from '~/types/content'
 
 defineProps<{
   content: ShopSectionContent | null
-  products: Product[]
+  products: ProductContent[]
   openingDate?: string | null
   discordUrl?: string | null
 }>()

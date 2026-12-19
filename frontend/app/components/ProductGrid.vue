@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Product } from '~/types/content'
+import type { ProductContent } from '~/types/content'
 
 defineProps<{
-  products: Product[]
+  products: ProductContent[]
   heading?: 'h2' | 'h3'
 }>()
 </script>
