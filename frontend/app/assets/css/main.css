@@ -3,6 +3,8 @@
 @import "./layers/base.css" layer(base);
 @import "./layers/type.css" layer(components);
 @import "./layers/layout.css" layer(components);
+@import "./layers/button.css" layer(components);
+@import "./layers/brand.css" layer(components);
 
 /* Points de rupture du club : mobile first, variantes sm: md: lg: xl: seulement. */
 @theme {

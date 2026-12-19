@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 import { assertDeployVariables, sanityProject } from './config/environment'
+import { iconId, iconNames } from './config/icons'
 
 assertDeployVariables()
 
@@ -87,7 +88,7 @@ export default defineNuxtConfig({
     cssLayer: 'base',
     fallbackToApi: false,
     serverBundle: { collections: ['heroicons'] },
-    clientBundle: { scan: true },
+    clientBundle: { icons: iconNames.map(iconId) },
   },
 
   // Les images de contenu viennent du CDN de Sanity (recadrage, AVIF ou WebP).

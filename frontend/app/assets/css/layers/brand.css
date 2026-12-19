@@ -1,0 +1,87 @@
+/* Logo en texte, et pastille du lion. */
+.brand {
+  display: inline-grid;
+  grid-template-columns: auto;
+  width: max-content;
+  align-items: start;
+  font-style: italic;
+  font-stretch: 62%;
+  font-weight: 200;
+  font-size: 21px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.brand > span {
+  white-space: nowrap;
+}
+
+.brand b {
+  font-weight: 900;
+  margin-left: 5px;
+}
+
+.brand em {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  margin: 4px -.5em 0 0;
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 100%;
+  font-size: .46em;
+  letter-spacing: .5em;
+  line-height: 1;
+}
+
+.brand em::before {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: currentColor;
+  opacity: .55;
+}
+
+.brand--lock {
+  font-size: 28px;
+  color: var(--paper);
+}
+
+.brand--lock em {
+  color: var(--hot);
+  margin-top: 5px;
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  width: var(--chip-w);
+  height: var(--chip-h);
+  background: var(--ink);
+  transition: height .3s;
+}
+
+.chip img {
+  width: auto;
+  height: calc(var(--chip-h) * .8);
+}
+
+@media (min-width: 860px) {
+  .brand {
+    font-size: 26px;
+  }
+
+  .brand em {
+    margin-top: 5px;
+  }
+
+  .brand--lock {
+    font-size: 28px;
+  }
+
+  .chip:hover {
+    height: calc(var(--chip-h) + 12px);
+  }
+}
