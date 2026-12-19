@@ -34,6 +34,7 @@ defineProps<{
         :game="game"
         :next-match="nextMatchOfGame(matches, game._id)"
         :delay="index * 0.12"
+        :speed="index % 2 ? -0.02 : 0.035"
       />
     </div>
   </section>

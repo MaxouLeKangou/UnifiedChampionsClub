@@ -15,9 +15,12 @@ const props = withDefaults(defineProps<{
   alt?: string
   /** Visuel du premier écran : chargé tout de suite et préchargé. */
   priority?: boolean
+  /** Vitesse de parallaxe de l’image au défilement. */
+  speed?: number
 }>(), {
   alt: undefined,
   priority: false,
+  speed: undefined,
 })
 
 const { sources } = useSanityImage()
@@ -58,6 +61,8 @@ useHead({
       :fetchpriority="priority ? 'high' : undefined"
       :style="focus ? { '--focus': focus } : undefined"
       decoding="async"
+      :data-scroll="speed ? '' : undefined"
+      :data-scroll-speed="speed"
     >
   </picture>
 </template>

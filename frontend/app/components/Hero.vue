@@ -28,6 +28,8 @@ const streamUrl = computed(() => props.nextMatch?.streamUrl ?? props.twitchUrl)
     <p
       ref="wall"
       class="wall"
+      data-scroll
+      data-scroll-speed="-0.3"
       aria-hidden="true"
     >
       <span>
@@ -53,12 +55,19 @@ const streamUrl = computed(() => props.nextMatch?.streamUrl ?? props.twitchUrl)
       :mobile-widths="[480, 640, 800]"
       sizes="100vw"
       priority
+      :speed="-0.12"
     />
     <span
       class="tag h1"
       aria-hidden="true"
+      data-scroll
+      data-scroll-speed="0.14"
     >{{ hero.handTag }}</span>
-    <h1 class="big">
+    <h1
+      class="big"
+      data-scroll
+      data-scroll-speed="0.09"
+    >
       <span><b>{{ hero.title }}</b></span>
       <span><b><em class="serif">{{ hero.accent }}</em> {{ hero.titleEnd }}</b></span>
     </h1>
@@ -66,6 +75,8 @@ const streamUrl = computed(() => props.nextMatch?.streamUrl ?? props.twitchUrl)
       v-if="nextMatch"
       :match="nextMatch"
       :stream-url="streamUrl"
+      data-scroll
+      data-scroll-speed="0.09"
     />
   </header>
 </template>

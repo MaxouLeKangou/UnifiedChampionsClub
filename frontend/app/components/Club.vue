@@ -45,6 +45,8 @@ useFit(heading)
       type="photo"
     >
       <ResponsiveImage
+        data-scroll
+        data-scroll-speed="0.06"
         :image="content.image"
         :widths="[360, 520, 800]"
         sizes="(min-width: 860px) 40vw, 90vw"
@@ -54,6 +56,7 @@ useFit(heading)
         as="figcaption"
         type="wipe"
         :delay="0.55"
+        data-scroll-speed="0.14"
         class="tag"
       >
         {{ content.caption }}

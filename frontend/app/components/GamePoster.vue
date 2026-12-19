@@ -6,6 +6,7 @@ const props = defineProps<{
   game: GameCard
   nextMatch?: UpcomingMatch
   delay?: number
+  speed?: number
 }>()
 
 const NuxtLink = resolveComponent('NuxtLink')
@@ -21,6 +22,7 @@ const squadNames = computed(() => props.game.squads.map(squad => squad.name).joi
     :as="NuxtLink"
     type="card"
     :delay="delay"
+    :data-scroll-speed="speed"
     class="poster"
     :class="stegaClean(game.tone)"
     :to="`/teams/${game.slug}`"

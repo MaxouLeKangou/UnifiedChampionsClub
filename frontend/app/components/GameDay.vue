@@ -35,6 +35,7 @@ const ResponsiveImage = resolveComponent('ResponsiveImage')
         :as="ResponsiveImage"
         type="rise"
         :delay="0.05"
+        data-scroll-speed="0.05"
         :image="content?.image"
         :widths="[480, 720, 905]"
         sizes="(min-width: 860px) 55vw, 100vw"
