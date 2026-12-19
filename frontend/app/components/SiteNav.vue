@@ -4,6 +4,8 @@
  * en haut de page ; ailleurs, seuls le logo et le lion, qui ramènent à l'accueil.
  */
 defineProps<{ home?: boolean }>()
+
+const links = siteLinks(useShopEnabled())
 </script>
 
 <template>
@@ -14,7 +16,7 @@ defineProps<{ home?: boolean }>()
     <Brand />
     <template v-if="home">
       <NuxtLink
-        v-for="link in navigationLinks"
+        v-for="link in links"
         :key="link.hash"
         class="link"
         :to="`/${link.hash}`"

@@ -31,6 +31,10 @@ export default defineNuxtConfig({
   runtimeConfig: {
     bypassToken,
     sanityWebhookSecret: '',
+    public: {
+      // Boutique masquée tant que NUXT_PUBLIC_SHOP_ENABLED ne vaut pas « true ».
+      shopEnabled: false,
+    },
   },
 
   routeRules: {

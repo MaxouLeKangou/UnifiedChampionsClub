@@ -3,7 +3,8 @@ import type { SettingsContent } from '~/types/content'
 
 const props = defineProps<{ settings: SettingsContent | null | undefined }>()
 
-const siteLinks = navigationLinks.filter(link => ['#teams', '#gameday', '#club'].includes(link.hash))
+const footerLinks = siteLinks(useShopEnabled())
+  .filter(link => ['#teams', '#shop', '#gameday', '#club'].includes(link.hash))
 
 const socialLinks = computed(() => [
   { label: 'Twitch', url: props.settings?.twitchUrl },
@@ -43,7 +44,7 @@ const socialLinks = computed(() => [
           Le site
         </h2>
         <NuxtLink
-          v-for="link in siteLinks"
+          v-for="link in footerLinks"
           :key="link.hash"
           :to="`/${link.hash}`"
         >

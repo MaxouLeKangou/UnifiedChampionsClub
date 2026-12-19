@@ -6,6 +6,7 @@ const tapReset = 700
 const { data: settings } = useSiteSettings()
 
 const motion = useMotion()
+const links = siteLinks(useShopEnabled())
 const isOpen = ref(false)
 const tapped = ref('')
 let isNavigating = false
@@ -74,7 +75,7 @@ onBeforeUnmount(() => desktop?.removeEventListener('change', closeOnDesktop))
         </DialogClose>
         <nav aria-label="Menu">
           <a
-            v-for="(link, index) in navigationLinks"
+            v-for="(link, index) in links"
             :key="link.hash"
             class="big"
             :class="{ tap: tapped === link.hash }"
@@ -90,7 +91,7 @@ onBeforeUnmount(() => desktop?.removeEventListener('change', closeOnDesktop))
           v-if="settings?.discordUrl"
           :href="settings.discordUrl"
           icon="chat-bubble-left-right"
-          :style="{ '--i': navigationLinks.length }"
+          :style="{ '--i': links.length }"
         >
           Rejoindre le Discord
         </Button>
