@@ -1,0 +1,91 @@
+/* Pied de page. */
+footer {
+  padding: var(--s7) var(--gutter) var(--s5);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.mega {
+  font-size: 12.6vw;
+  white-space: nowrap;
+  color: var(--hot);
+  line-height: .9;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  padding: 34px 0;
+}
+
+.who-we {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.who-we img {
+  width: 64px;
+  height: auto;
+  flex: none;
+}
+
+.who-we .about {
+  margin-top: 12px;
+  max-width: 34ch;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.cols h2 {
+  margin-bottom: var(--s2);
+  font-size: 20px;
+}
+
+.cols a:not(.brand) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  padding: 3px 0;
+  color: var(--soft);
+  transition: translate .25s, color .25s;
+}
+
+.cols a:not(.brand):hover {
+  color: var(--hot);
+  translate: 6px 0;
+}
+
+.cols a:not(.brand) .ico {
+  width: 14px;
+  height: 14px;
+  opacity: .6;
+}
+
+.legal {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--soft);
+}
+
+/* Au doigt, chaque lien fait au moins 44 px de haut. */
+@media (pointer: coarse) {
+  .cols a:not(.brand) {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 860px) {
+  .cols {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  .who-we {
+    grid-column: auto;
+  }
+}
