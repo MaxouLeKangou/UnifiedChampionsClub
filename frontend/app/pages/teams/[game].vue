@@ -14,7 +14,11 @@ const current = computed(() => data.value?.game ?? game)
 
 const rank = (index: number) => (current.value.squads.length > 1 ? `Équipe ${index + 1}` : 'Équipe unique')
 
-useHead({ title: () => `${stegaClean(current.value.name)} · Unified Champions Club` })
+usePageSeo({
+  title: () => current.value.name,
+  // L'image choisie dans le Studio, sinon le visuel du jeu.
+  image: () => (current.value.seo?.ogImage?.asset ? current.value.seo.ogImage : current.value.keyVisual?.desktop),
+})
 </script>
 
 <template>

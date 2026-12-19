@@ -21,8 +21,23 @@ const bandWords = computed(() => [
   ...games.value.map(game => game.name),
 ])
 
+// Sans image de partage dans les réglages, celle du hero.
+usePageSeo({
+  image: () => (settings.value?.defaultSeo?.ogImage?.asset ? settings.value.defaultSeo.ogImage : homepage.value?.hero?.image),
+})
+
+const origin = useSiteUrl('/')
 useHead({
-  title: () => stegaClean(settings.value?.defaultSeo?.title) ?? 'Unified Champions Club',
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: () => toJsonLd(organizationData({
+      name: siteName,
+      url: origin,
+      description: stegaClean(settings.value?.defaultSeo?.description) ?? undefined,
+      logo: new URL('/logos/lion-violet.svg', origin).href,
+      links: stegaClean([settings.value?.discordUrl, settings.value?.twitchUrl, settings.value?.instagramUrl, settings.value?.xUrl]),
+    })),
+  }],
 })
 </script>
 

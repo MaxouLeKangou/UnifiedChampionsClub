@@ -17,7 +17,10 @@ const status = computed(() => productStatuses[stegaClean(current.value.status)])
 const widths = [480, 720, 1080]
 const sizes = '(min-width: 860px) 33vw, 50vw'
 
-useHead({ title: () => `${stegaClean(current.value.name)} · Unified Champions Club` })
+usePageSeo({
+  title: () => current.value.name,
+  image: () => current.value.modelPhoto,
+})
 </script>
 
 <template>

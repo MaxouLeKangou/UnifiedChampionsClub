@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { stegaClean } from '@sanity/client/stega'
 import { productsQuery } from '~/queries/shop'
 
 definePageMeta({ middleware: 'shop' })
@@ -9,7 +8,7 @@ const { data: settings } = await useSiteSettings()
 
 const section = computed(() => data.value?.shopSection)
 
-useHead({ title: () => `${stegaClean(section.value?.title) || 'Boutique'} · Unified Champions Club` })
+usePageSeo({ title: () => 'La boutique' })
 </script>
 
 <template>

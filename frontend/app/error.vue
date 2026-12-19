@@ -6,7 +6,7 @@ const props = defineProps<{ error: NuxtError }>()
 const isMissing = computed(() => props.error.statusCode === 404)
 const title = computed(() => (isMissing.value ? 'Page introuvable' : 'Une erreur est survenue'))
 
-useHead({ title: () => `${title.value} · Unified Champions Club` })
+useSeoMeta({ title: () => `${title.value} · ${siteName}`, robots: 'noindex, nofollow' })
 </script>
 
 <template>
