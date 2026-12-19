@@ -1,0 +1,123 @@
+/* Équipes et joueurs d'un jeu. */
+.players {
+  padding: 80px var(--gutter) 70px;
+}
+
+.players + .players {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.players h2 {
+  font-size: var(--fs-display-md);
+}
+
+.players h2 .thin {
+  display: inline;
+  font-size: 1em;
+  margin-right: .08em;
+  color: var(--hot);
+}
+
+.sq-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 40px;
+  margin-bottom: var(--s6);
+}
+
+.sq-head .lvl {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+
+.sq-head .t-next {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 0 10px;
+}
+
+.sq-head b {
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.sq-head span {
+  font-size: var(--fs-sm);
+  color: var(--soft);
+}
+
+.players ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.player {
+  container-type: inline-size;
+  transition: translate .4s var(--ease);
+}
+
+.player img,
+.player__empty {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 760;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  background: radial-gradient(80% 70% at 50% 35%, var(--violet-bright), var(--violet-night) 70%, var(--violet-abyss));
+  transition: box-shadow .4s;
+}
+
+.player figcaption {
+  padding: 12px 0 10px;
+  border-bottom: 2px solid var(--hot);
+}
+
+.player figcaption b {
+  display: block;
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: clamp(18px, var(--title-size, 14cqw), 34px);
+  line-height: 1;
+}
+
+.player figcaption span {
+  font-size: var(--fs-sm);
+  color: var(--soft);
+}
+
+@media (hover: hover) {
+  .player:hover {
+    translate: 0 -10px;
+  }
+
+  .player:hover img,
+  .player:hover .player__empty {
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+@media (min-width: 860px) {
+  .sq-head .t-next {
+    padding-left: 40px;
+    border-left: 1px solid color-mix(in srgb, var(--white) 20%, transparent);
+  }
+
+  .players ul {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+
+  .players ul.short {
+    grid-template-columns: repeat(var(--columns), minmax(0, 340px));
+  }
+}
