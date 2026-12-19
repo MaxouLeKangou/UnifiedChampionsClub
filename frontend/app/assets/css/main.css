@@ -18,6 +18,7 @@
 @import "./layers/team-hero.css" layer(components);
 @import "./layers/squad.css" layer(components);
 @import "./layers/others.css" layer(components);
+@import "./layers/error.css" layer(components);
 
 /* Points de rupture du club : mobile first, variantes sm: md: lg: xl: seulement. */
 @theme {

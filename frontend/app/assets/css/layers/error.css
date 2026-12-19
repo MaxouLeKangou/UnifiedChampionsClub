@@ -1,0 +1,14 @@
+/* Page d'erreur. */
+.error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--s5);
+  min-height: 100svh;
+  padding: var(--section) var(--gutter);
+}
+
+.error-page h1 {
+  font-size: var(--fs-display-lg);
+}
