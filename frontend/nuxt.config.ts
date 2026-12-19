@@ -34,6 +34,8 @@ export default defineNuxtConfig({
     public: {
       // Boutique masquée tant que NUXT_PUBLIC_SHOP_ENABLED ne vaut pas « true ».
       shopEnabled: false,
+      // « true » seulement quand le domaine du club pointe sur le site.
+      allowIndexing: false,
     },
   },
 
