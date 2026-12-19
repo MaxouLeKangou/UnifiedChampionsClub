@@ -1,0 +1,49 @@
+/* Bandeau défilant incliné. */
+.bandwrap {
+  position: relative;
+  z-index: 6;
+  overflow: hidden;
+  margin: -30px 0 -16px;
+  padding: 16px 0;
+}
+
+.band {
+  position: relative;
+  background: var(--hot);
+  color: var(--ink);
+  overflow: hidden;
+  rotate: -1.4deg;
+  margin: 0 -20px;
+  padding: 8px 0;
+}
+
+.band > div {
+  display: flex;
+  width: max-content;
+  animation: run 60s linear infinite;
+}
+
+.band p {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  white-space: nowrap;
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.band .ico {
+  width: 22px;
+  height: 22px;
+}
+
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}

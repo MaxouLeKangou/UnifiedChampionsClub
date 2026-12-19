@@ -1,0 +1,224 @@
+/* Premier écran : mur « CHAMPIONS », photo, titre et prochain match. */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 660px;
+  max-height: 1100px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(75% 68% at 50% 40%, var(--hero-glow) 0, var(--hero-violet) 46%, var(--hero-deep) 100%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  height: 56%;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 60%, transparent) 45%, var(--ink) 92%);
+  pointer-events: none;
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--dots) 26%, transparent 28%) 0 0 / 14px 14px;
+  mask-image: linear-gradient(115deg, #000, transparent 30%, transparent 68%, #000);
+  opacity: .5;
+}
+
+.wall {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 88px;
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: min(31vw, 52svh);
+  line-height: .9;
+  color: var(--ink);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.wall span {
+  display: inline-block;
+  padding-right: .06em;
+}
+
+.wall i {
+  font-style: inherit;
+}
+
+.edge {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--edge);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.edge p {
+  position: absolute;
+  inset: 14px 0 auto;
+  margin: auto;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  width: max-content;
+  height: max-content;
+  white-space: nowrap;
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: 20px;
+  line-height: var(--edge);
+  color: var(--edge-text);
+}
+
+.shot {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 74%;
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 30% 20%);
+  mask-image: linear-gradient(transparent, #000 26%);
+}
+
+.hero > .tag {
+  display: none;
+}
+
+.hero h1 {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  bottom: 176px;
+  font-size: min(23vw, 13svh);
+}
+
+.hero h1 span {
+  display: block;
+  overflow: hidden;
+  padding: 0 .08em;
+}
+
+.hero h1 span b {
+  display: block;
+  font-weight: inherit;
+}
+
+.hero h1 em {
+  display: inline;
+  font-size: 1.06em;
+  margin-right: .14em;
+}
+
+.next {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-shadow: 0 2px 14px var(--ink);
+}
+
+.next .vs {
+  font-size: clamp(30px, 3.4vw, 52px);
+  font-style: italic;
+  font-stretch: 62%;
+  font-weight: 200;
+  line-height: 1;
+}
+
+.next .vs b {
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.next .vs em {
+  font-size: 1.1em;
+  font-variation-settings: "opsz" 24;
+  font-weight: 500;
+}
+
+.next p + p {
+  margin: 4px 0 12px;
+  font-size: 15px;
+}
+
+.next .btn {
+  text-shadow: none;
+}
+
+@media (min-width: 860px) {
+  .hero::after {
+    height: 44%;
+  }
+
+  .wall {
+    left: calc(var(--edge) + 1.4vw);
+    right: 1.4vw;
+    top: 96px;
+  }
+
+  .edge {
+    display: block;
+  }
+
+  .shot {
+    left: var(--edge);
+    height: 68%;
+  }
+
+  .shot img {
+    object-position: var(--focus, 50% 22%);
+  }
+
+  .hero > .tag {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    right: var(--gutter);
+    bottom: 208px;
+    rotate: -7deg;
+    font-size: clamp(30px, 3.7vw, 64px);
+    color: var(--white);
+    text-shadow: 0 3px 14px var(--dots);
+  }
+
+  .hero h1 {
+    left: calc(var(--gutter) + var(--edge));
+    bottom: 34px;
+    font-size: min(10.5vw, 19svh);
+  }
+
+  .next {
+    left: auto;
+    right: var(--gutter);
+    bottom: 34px;
+    display: block;
+    text-align: right;
+  }
+
+  .next p + p {
+    margin-bottom: 16px;
+  }
+}
