@@ -1,0 +1,19 @@
+# Tout le matériel pour Claude Code reste local : jamais commité.
+/claude/
+/CLAUDE.local.md
+
+# Dépendances et builds
+node_modules/
+.nuxt/
+.output/
+.vercel/
+dist/
+
+# Secrets : ne jamais versionner (le dépôt est public)
+.env
+.env.*
+!.env.example
+
+# Divers
+.DS_Store
+*.log
