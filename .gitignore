@@ -18,6 +18,10 @@ dist/
 .DS_Store
 *.log
 
+# Résultats des parcours Playwright
+test-results/
+playwright-report/
+
 # Cache du Studio
 .sanity/
 

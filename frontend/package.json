@@ -9,7 +9,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "testE2e": "playwright test"
   },
   "dependencies": {
     "@nuxt/fonts": "^1.2.2",
@@ -30,8 +31,10 @@
     "vue-router": "^5.7.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@iconify-json/heroicons": "^1.2.3",
     "@nuxt/eslint": "^1.17.0",
+    "@playwright/test": "^1.66.1",
     "@sanity/browserslist-config": "^1.0.5",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
