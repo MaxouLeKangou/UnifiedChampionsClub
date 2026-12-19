@@ -46,6 +46,7 @@ export default defineNuxtConfig({
       siteUrl: '',
       // « true » seulement quand le domaine du club pointe sur le site.
       allowIndexing: false,
+      analyticsEnabled: environment.analyticsEnabled,
     },
   },
 

@@ -9,6 +9,8 @@ const isLocal = !vercelEnvironment
 
 export const environment = {
   isProduction,
+  /** Mesure d'audience : en production seulement. */
+  analyticsEnabled: isProduction,
   /**
    * Durée de l'ISR en secondes : filet de sécurité d'une heure en production
    * (le webhook revalide), une minute ailleurs, faute de webhook.

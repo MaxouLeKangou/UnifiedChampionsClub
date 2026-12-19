@@ -20,6 +20,7 @@
     "@sanity/preview-url-secret": "^4.1.5",
     "@sanity/webhook": "^4.0.4",
     "@tailwindcss/vite": "^4.3.5",
+    "@vercel/analytics": "^2.0.1",
     "groq": "^7.1.0",
     "locomotive-scroll": "^5.1.2",
     "nuxt": "^4.7.1",
