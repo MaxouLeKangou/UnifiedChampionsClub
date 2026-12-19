@@ -1,0 +1,431 @@
+/* Cartes de jeu : décor, sujet et écriture à quatre profondeurs. */
+
+/* Le nombre de jeux n'est pas fixe : la dernière ligne reste centrée. */
+.posters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 38px;
+}
+
+.poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+  transition: translate .45s var(--ease);
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 10 / 15.4;
+  container-type: inline-size;
+  isolation: isolate;
+  transform: perspective(1000px) rotateY(calc(var(--mx, 0) * 5deg)) rotateX(calc(var(--my, 0) * -4deg));
+  transition: transform .35s var(--ease);
+}
+
+.win {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--window);
+  transition: box-shadow .45s;
+}
+
+.win::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 54%;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 95%, transparent) 84%);
+}
+
+.win img {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+}
+
+.win .bg,
+.win .bgc {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.12;
+  translate: calc(var(--mx, 0) * -1.6cqw) calc(var(--my, 0) * -1.6cqw);
+  transition: translate .35s var(--ease), scale 1s var(--ease), opacity .6s;
+}
+
+.win .bg {
+  z-index: 1;
+}
+
+.win .bgc {
+  z-index: 2;
+  opacity: 0;
+}
+
+.word {
+  position: absolute;
+  z-index: 3;
+  top: 1cqw;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: .8;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  font-size: calc(var(--word-scale, 28) * 1cqw);
+  color: color-mix(in srgb, var(--white) 8%, transparent);
+  -webkit-text-stroke: .55cqw color-mix(in srgb, var(--white) 55%, transparent);
+  pointer-events: none;
+  translate: calc(var(--mx, 0) * 3.4cqw) calc(var(--my, 0) * 2.6cqw);
+  transition: color .5s, -webkit-text-stroke-color .5s, translate .35s var(--ease), scale .9s var(--ease);
+}
+
+.word[data-side="right"] {
+  right: -1cqw;
+}
+
+.word[data-side="left"] {
+  left: -1cqw;
+}
+
+.win .mid {
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.1;
+  translate: calc(var(--mx, 0) * -3.6cqw) calc(var(--my, 0) * -3cqw);
+  transition: translate .35s var(--ease), scale 1s var(--ease);
+}
+
+.cut {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  clip-path: inset(-15% -4% 0 -4%);
+  pointer-events: none;
+}
+
+.cut img {
+  position: absolute;
+  left: 0;
+  top: -14%;
+  width: 100%;
+  height: 114%;
+  transform-origin: 50% 68%;
+  translate: calc(var(--mx, 0) * -6.5cqw) calc(var(--my, 0) * -5cqw);
+  filter: drop-shadow(0 0 1.1cqw color-mix(in srgb, var(--hot) 67%, transparent)) drop-shadow(0 2.4cqw 3.2cqw color-mix(in srgb, var(--ink) 70%, transparent));
+  transition: translate .35s var(--ease), scale .9s cubic-bezier(.2, 1.3, .4, 1), opacity .55s;
+}
+
+.cut .fgc {
+  opacity: 0;
+}
+
+.art::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 80%, transparent) 88%);
+}
+
+.art .tag {
+  position: absolute;
+  z-index: 4;
+  left: 6%;
+  top: 6%;
+  rotate: -7deg;
+  font-size: 11cqw;
+  color: var(--tag-light);
+  text-shadow: 0 2px 10px var(--ink);
+  transform-origin: left;
+  translate: calc(var(--mx, 0) * -2cqw) calc(var(--my, 0) * -1.5cqw);
+  transition: rotate .45s, scale .45s, translate .35s var(--ease);
+}
+
+.art .tag[data-position="topRight"] {
+  left: auto;
+  right: 5%;
+  top: 17%;
+}
+
+.art .tag[data-position="middleLeft"] {
+  top: auto;
+  bottom: 40%;
+  left: 5%;
+}
+
+.art .tag[data-position="middleRight"] {
+  top: auto;
+  bottom: 40%;
+  left: auto;
+  right: 5%;
+}
+
+.art .foot {
+  position: absolute;
+  z-index: 4;
+  left: 6%;
+  right: 4%;
+  bottom: 4.5%;
+  translate: calc(var(--mx, 0) * 1.6cqw) calc(var(--my, 0) * 1.2cqw);
+  transition: translate .35s var(--ease);
+}
+
+.art h3 {
+  font-size: var(--title-size, 31cqw);
+  line-height: .82;
+  color: var(--white);
+}
+
+.art h3 span {
+  width: max-content;
+  white-space: nowrap;
+}
+
+/* Toujours visible au doigt ; à la souris, elle apparaît au survol. */
+.open {
+  position: absolute;
+  z-index: 5;
+  right: 12px;
+  top: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-round);
+  background: var(--white);
+  color: var(--badge-violet);
+  display: grid;
+  place-items: center;
+}
+
+.open .ico {
+  width: 24px;
+  height: 24px;
+}
+
+.poster .squads-line {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.poster .squads-line b {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--paper);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+
+.poster .concept {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--lilac);
+}
+
+.poster .concept i {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--hot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hot) 20%, transparent);
+}
+
+.under {
+  border-bottom: 2px solid var(--hot);
+}
+
+.under .vs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 14px 0 10px;
+}
+
+.under .vs b {
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: 21px;
+}
+
+.under .vs span {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.under .go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 4px;
+  padding: 8px 16px;
+  background: var(--hot-fill);
+  color: var(--white);
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.under .go .ico {
+  width: 26px;
+  height: 26px;
+  transition: translate .3s;
+}
+
+/* À la souris : la carte se soulève, « Voir l'équipe » remplace le prochain match. */
+@media (hover: hover) {
+  .open {
+    opacity: 0;
+    scale: .5;
+    transition: opacity .25s, scale .4s cubic-bezier(.2, 1.4, .4, 1);
+  }
+
+  .under {
+    display: grid;
+  }
+
+  .under > p {
+    grid-area: 1 / 1;
+    transition: opacity .25s, translate .35s;
+  }
+
+  .under .vs {
+    border: 0;
+  }
+
+  .under .go {
+    padding: 0 16px;
+    margin-top: 8px;
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  .poster:hover,
+  .poster:focus-visible {
+    translate: 0 -12px;
+    z-index: 4;
+  }
+
+  .poster:focus-visible {
+    outline: 0;
+  }
+
+  .poster:hover .win,
+  .poster:focus-visible .win {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .poster:hover .tag,
+  .poster:focus-visible .tag {
+    rotate: -2deg;
+    scale: 1.08;
+  }
+
+  .poster:hover .bg,
+  .poster:hover .bgc,
+  .poster:focus-visible .bg,
+  .poster:focus-visible .bgc {
+    scale: 1.22;
+  }
+
+  .poster:hover .bgc,
+  .poster:focus-visible .bgc {
+    opacity: 1;
+  }
+
+  .poster:hover .word,
+  .poster:focus-visible .word {
+    color: color-mix(in srgb, var(--hot) 30%, transparent);
+    -webkit-text-stroke-color: color-mix(in srgb, var(--white) 80%, transparent);
+    scale: 1.06;
+  }
+
+  .poster:hover .mid,
+  .poster:focus-visible .mid {
+    scale: 1.17;
+  }
+
+  .poster:hover .cut img,
+  .poster:focus-visible .cut img {
+    scale: 1.08;
+  }
+
+  .poster:hover .cut .fgc,
+  .poster:focus-visible .cut .fgc {
+    opacity: 1;
+  }
+
+  .poster:hover .open,
+  .poster:focus-visible .open {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .poster:hover .vs,
+  .poster:focus-visible .vs {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+
+  .poster:hover .go,
+  .poster:focus-visible .go {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .poster:hover .go .ico,
+  .poster:focus-visible .go .ico {
+    translate: 6px 0;
+  }
+}
+
+@media (min-width: 560px) {
+  .posters {
+    gap: var(--gap);
+  }
+
+  .poster {
+    width: calc((100% - var(--gap)) / 2);
+  }
+
+  .posters > .poster:nth-child(even) {
+    margin-top: 30px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .poster {
+    width: calc((100% - 3 * var(--gap)) / 4);
+  }
+
+  .posters > .poster:nth-child(even) {
+    margin-top: 44px;
+  }
+}
