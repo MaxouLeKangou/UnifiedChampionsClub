@@ -21,6 +21,12 @@ const bandWords = computed(() => [
   ...games.value.map(game => game.name),
 ])
 
+/**
+ * Les sections sous le hero sont hydratées à leur approche : un tiers d’écran
+ * avant, pour que leurs compteurs et leurs titres soient prêts.
+ */
+const hydrationMargin = { rootMargin: '35% 0px' }
+
 // Sans image de partage dans les réglages, celle du hero.
 usePageSeo({
   image: () => (settings.value?.defaultSeo?.ogImage?.asset ? settings.value.defaultSeo.ogImage : homepage.value?.hero?.image),
@@ -57,14 +63,16 @@ useHead({
         v-for="section in sections"
         :key="section"
       >
-        <News
+        <LazyNews
           v-if="section === 'news'"
+          :hydrate-on-visible="hydrationMargin"
           :content="homepage?.newsSection ?? null"
           :entries="news"
           :fallback-url="settings?.discordUrl ?? ''"
         />
-        <Teams
+        <LazyTeams
           v-else-if="section === 'teams'"
+          :hydrate-on-visible="hydrationMargin"
           :title="homepage?.teamsHeading?.title ?? ''"
           :accent="homepage?.teamsHeading?.accent"
           :subtitle="homepage?.teamsSubtitle"
@@ -72,27 +80,31 @@ useHead({
           :games="games"
           :matches="matches"
         />
-        <Shop
+        <LazyShop
           v-else-if="section === 'shop' && shopEnabled"
+          :hydrate-on-visible="hydrationMargin"
           :content="homepage?.shopSection ?? null"
           :products="data?.products ?? []"
           :opening-date="settings?.shopOpeningDate"
           :discord-url="settings?.discordUrl"
         />
-        <GameDay
+        <LazyGameDay
           v-else-if="section === 'gameDay'"
+          :hydrate-on-visible="hydrationMargin"
           :content="homepage?.gameDay ?? null"
           :matches="matches"
           :twitch-url="settings?.twitchUrl"
         />
-        <Club
+        <LazyClub
           v-else-if="section === 'club' && homepage?.club"
+          :hydrate-on-visible="hydrationMargin"
           :content="homepage.club"
           :stats="homepage.stats ?? []"
           :games-count="games.length"
         />
-        <Join
+        <LazyJoin
           v-else-if="section === 'join' && homepage?.join"
+          :hydrate-on-visible="hydrationMargin"
           :content="homepage.join"
           :discord-url="settings?.discordUrl"
           :instagram-url="settings?.instagramUrl"
