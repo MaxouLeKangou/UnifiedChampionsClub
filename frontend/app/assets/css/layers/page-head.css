@@ -1,8 +1,13 @@
 /* Bandeau sombre des pages sans visuel (boutique, pages légales). */
 .page-head {
   position: relative;
-  padding: calc(var(--s9) + var(--s7)) var(--gutter) var(--s7) calc(var(--gutter) + var(--edge));
+  padding: calc(var(--s9) + var(--s7)) var(--gutter) var(--s7);
   background: var(--ink);
+}
+
+/* Pas de bandeau vertical ici : le logo s’aligne sur le texte de la page. */
+.page-head .nav {
+  left: var(--gutter);
 }
 
 .page-head h1 {
