@@ -73,9 +73,28 @@ footer {
   color: var(--soft);
 }
 
+.legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s5);
+  margin-top: var(--s2);
+}
+
+.legal nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline;
+}
+
+.legal nav a:hover {
+  color: var(--hot);
+}
+
 /* Au doigt, chaque lien fait au moins 44 px de haut. */
 @media (pointer: coarse) {
-  .cols a:not(.brand) {
+  .cols a:not(.brand),
+  .legal nav a {
     min-height: 44px;
   }
 }

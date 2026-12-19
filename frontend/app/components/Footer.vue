@@ -3,7 +3,14 @@ import type { SettingsContent } from '~/types/content'
 
 const props = defineProps<{ settings: SettingsContent | null | undefined }>()
 
-const footerLinks = siteLinks(useShopEnabled())
+const shopEnabled = useShopEnabled()
+const legalLinks = [
+  { label: 'Mentions légales', to: '/legal' },
+  { label: 'Confidentialité', to: '/privacy' },
+  ...(shopEnabled ? [{ label: 'Conditions de vente', to: '/terms' }] : []),
+]
+
+const footerLinks = siteLinks(shopEnabled)
   .filter(link => ['#teams', '#shop', '#gameday', '#club'].includes(link.hash))
 
 const socialLinks = computed(() => [
@@ -81,11 +88,19 @@ const socialLinks = computed(() => [
         </a>
       </Reveal>
     </div>
-    <p
-      v-if="settings?.footerCredits"
-      class="legal"
-    >
-      {{ settings.footerCredits }}
-    </p>
+    <div class="legal">
+      <p v-if="settings?.footerCredits">
+        {{ settings.footerCredits }}
+      </p>
+      <nav aria-label="Informations légales">
+        <NuxtLink
+          v-for="link in legalLinks"
+          :key="link.to"
+          :to="link.to"
+        >
+          {{ link.label }}
+        </NuxtLink>
+      </nav>
+    </div>
   </footer>
 </template>

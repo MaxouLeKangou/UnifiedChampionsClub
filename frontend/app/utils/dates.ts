@@ -50,3 +50,10 @@ export function formatLongDate(date: string) {
   const day = part('day') === '1' ? '1er' : part('day')
   return `${day} ${part('month')}`
 }
+
+const fullFormat = new Intl.DateTimeFormat('fr-FR', { timeZone, day: 'numeric', month: 'long', year: 'numeric' })
+
+/** « 19 décembre 2026 » */
+export function formatFullDate(date: string) {
+  return fullFormat.format(new Date(date)).replace(/^1 /, '1er ')
+}

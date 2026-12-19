@@ -21,6 +21,7 @@
 @import "./layers/error.css" layer(components);
 @import "./layers/shop.css" layer(components);
 @import "./layers/page-head.css" layer(components);
+@import "./layers/legal.css" layer(components);
 @import "locomotive-scroll/dist/locomotive-scroll.css" layer(components);
 @import "./layers/intro.css" layer(components);
 @import "./layers/motion.css" layer(components);

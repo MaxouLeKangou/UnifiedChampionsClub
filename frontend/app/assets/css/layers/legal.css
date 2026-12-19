@@ -1,0 +1,32 @@
+/* Texte courant d'une page légale, dans une colonne de lecture. */
+.legal-text > * {
+  max-width: 70ch;
+}
+
+.legal-text :is(p, ul, ol) {
+  margin-bottom: var(--s4);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.legal-text :is(h2, h3, h4) {
+  margin: var(--s7) 0 var(--s3);
+  font-size: var(--fs-title);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.legal-text ul {
+  list-style: disc;
+  padding-left: var(--s5);
+}
+
+.legal-text ol {
+  list-style: decimal;
+  padding-left: var(--s5);
+}
+
+.legal-text a {
+  color: var(--violet-text);
+  text-decoration: underline;
+}
