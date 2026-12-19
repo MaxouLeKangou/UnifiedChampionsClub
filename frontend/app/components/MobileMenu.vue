@@ -5,6 +5,7 @@ const tapReset = 700
 
 const { data: settings } = useSiteSettings()
 
+const motion = useMotion()
 const isOpen = ref(false)
 const tapped = ref('')
 let isNavigating = false
@@ -20,12 +21,14 @@ async function goTo(hash: string) {
 
   isNavigating = true
   await navigateTo({ path: '/', hash })
-  document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' })
+  motion?.scrollTo(hash, { immediate: true })
   isOpen.value = false
 
   await wait(tapReset)
   tapped.value = ''
 }
+
+watch(isOpen, open => (open ? motion?.hold('menu') : motion?.release('menu')))
 
 // Rendre le focus au bouton ramènerait la page en haut après une navigation.
 function onCloseAutoFocus(event: Event) {
