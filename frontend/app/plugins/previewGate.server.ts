@@ -16,5 +16,8 @@ export default defineNuxtPlugin({
 
     useResponseHeader('Cache-Control').value = 'private, no-store'
     useResponseHeader('X-Robots-Tag').value = 'noindex'
+
+    // Posé dès le serveur : ni intro ni animation, même avant le chargement du script.
+    useHead({ htmlAttrs: { class: 'seen still' } })
   },
 })
