@@ -1,0 +1,135 @@
+/*
+ * Tokens du Unified Champions Club : source de vérité des couleurs, espacements,
+ * polices et mesures. Aucune valeur de ce type ne doit être écrite en dur ailleurs.
+ * Les @font-face sont gérés par @nuxt/fonts (voir nuxt.config.ts).
+ */
+
+:root,
+[data-theme="dark"] {
+  --ink: #0a0612; /* fond sombre ; jamais de noir pur */
+  --ink-2: #1d0e31;
+  --paper: #f1edf7; /* fond clair, texte sur ink */
+  --hot: #b92cf5; /* violet signature ; texte à partir de 24 px seulement sur ink */
+  --hot-deep: #7712bd;
+  --soft: #b7acca; /* texte secondaire sur sombre */
+  --lilac: #d9c6f5; /* petit texte accentué sur sombre */
+  --violet-text: #7a0fb0; /* violet lisible sur fond clair */
+  --muted-on-paper: #4a3a63;
+  --on-hot: #ffffff;
+  --surface: var(--ink);
+  --surface-raised: var(--ink-2);
+  --text: var(--paper);
+  --text-muted: var(--soft);
+  --accent: var(--hot);
+  --line: #ffffff22;
+  --shadow-card-hover: 0 0 0 3px var(--hot), 0 30px 60px -20px var(--hot);
+  --shadow-photo-offset: -18px 18px 0 var(--hot);
+}
+
+[data-theme="light"] {
+  --surface: var(--paper);
+  --surface-raised: var(--lavender);
+  --text: var(--ink);
+  --text-muted: var(--muted-on-paper);
+  --accent: var(--violet-text);
+  --line: #0a061222;
+}
+
+/* Nuances propres à l'affiche : dégradés, fenêtres des visuels, halos. */
+:root {
+  --white: #ffffff;
+  --hot-fill: #b229ee; /* « hot » un cran plus foncé : texte blanc à 4,7:1 */
+  --window: #0f0919; /* fond des cartes de jeu */
+  --badge-violet: #3c0866;
+  --tag-light: #efe8fb;
+  --tag-soft: #d9d0ea;
+  --ring: #c98cff;
+  --hero-glow: #d566ff;
+  --hero-violet: #a822e6;
+  --hero-deep: #63119f;
+  --dots: #14062a;
+  --edge-text: #d9b8ff;
+  --violet-bright: #c94dff;
+  --violet-night: #5b1591;
+  --violet-abyss: #24093c;
+  --violet-hover: #5a0b91;
+  --violet-shadow: #2a0648;
+  --violet-glow: #3a0563;
+  --team-violet: #4a2275;
+  --team-hot: #9a24d8;
+  --team-hot-deep: #23063c;
+  --join-violet: #3a1a5e;
+  --lavender: #e2d4f4;
+  --media-bg: #d9cde9;
+  --progress-end: #e6a6ff;
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* noms courts utilisés par les feuilles de style de composants */
+  --s1: var(--space-1);
+  --s2: var(--space-2);
+  --s3: var(--space-3);
+  --s4: var(--space-4);
+  --s5: var(--space-5);
+  --s6: var(--space-6);
+  --s7: var(--space-7);
+  --s8: var(--space-8);
+  --s9: var(--space-9);
+
+  --gutter: clamp(16px, 4vw, 64px); /* marge latérale de page */
+  --section: clamp(64px, 9vw, 140px); /* respiration entre sections */
+  --gap: clamp(10px, 1.4vw, 22px); /* écart entre cartes */
+  --edge: 0px; /* bandeau vertical du hero (bureau) */
+
+  --radius-none: 0;
+  --radius-round: 50%;
+
+  --bp-sm: 560px;
+  --bp-md: 860px;
+  --bp-lg: 1100px;
+  --bp-xl: 1440px;
+
+  --z-nav: 8;
+  --z-progress: 50;
+  --z-intro: 60;
+  --z-menu: 70;
+
+  --font-sans: Archivo, system-ui, sans-serif;
+  --font-fine: "Bodoni Moda", Didot, serif;
+  --font-hand: "Sedgwick Ave Display", cursive;
+  --font: var(--font-sans);
+
+  --fs-body: 16px;
+  --fs-sm: 14px;
+  --fs-xs: 12px;
+  --fs-lead: clamp(17px, 1.3vw, 19px);
+  --fs-display-xl: clamp(90px, 20vw, 330px);
+  --fs-display-lg: clamp(68px, 11vw, 180px);
+  --fs-display-md: clamp(52px, 8vw, 110px);
+  --fs-display-sm: clamp(26px, 3vw, 40px);
+  --fs-title: clamp(22px, 2vw, 30px);
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-io: cubic-bezier(.7, 0, .2, 1);
+
+  --chip-w: 50px;
+  --chip-h: 62px;
+}
+
+@media (min-width: 860px) {
+  :root {
+    --edge: 44px;
+    --chip-w: 64px;
+    --chip-h: 78px;
+  }
+}

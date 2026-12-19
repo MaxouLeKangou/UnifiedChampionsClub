@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./layers/base.css" layer(base);
+@import "./layers/type.css" layer(components);
+@import "./layers/layout.css" layer(components);
+
+/* Points de rupture du club : mobile first, variantes sm: md: lg: xl: seulement. */
+@theme {
+  --breakpoint-sm: 560px;
+  --breakpoint-md: 860px;
+  --breakpoint-lg: 1100px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-2xl: initial;
+}
+
+/* Les tokens exposés comme classes utilitaires (bg-ink, text-hot, font-fine…). */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-hot: var(--hot);
+  --color-hot-deep: var(--hot-deep);
+  --color-hot-fill: var(--hot-fill);
+  --color-soft: var(--soft);
+  --color-lilac: var(--lilac);
+  --color-violet-text: var(--violet-text);
+  --color-muted-on-paper: var(--muted-on-paper);
+  --color-white: var(--white);
+  --font-sans: var(--font-sans);
+  --font-fine: var(--font-fine);
+  --font-hand: var(--font-hand);
+}

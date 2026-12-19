@@ -1,0 +1,50 @@
+/* Éléments nus. Le reset lui-même vient du preflight de Tailwind. */
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+  overflow-x: clip;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 var(--fs-body)/1.55 var(--font);
+  overflow-x: clip;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lilac);
+  outline-offset: 3px;
+}
+
+[data-theme="light"] :focus-visible {
+  outline-color: var(--violet-text);
+}
+
+html.menu-open body {
+  overflow: hidden;
+}
+
+/* Lenis (Locomotive Scroll) fait le lissage : le navigateur ne doit pas ajouter le sien. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

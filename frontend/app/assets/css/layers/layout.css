@@ -1,0 +1,61 @@
+/* Page, sections et têtes de section. */
+
+.section {
+  padding: var(--section) var(--gutter);
+}
+
+.section--paper {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.section > .note {
+  margin: calc(-1 * var(--s3)) 0 var(--s6);
+}
+
+.section--paper .note {
+  color: var(--muted-on-paper);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s2) var(--s5);
+  margin-bottom: var(--s6);
+}
+
+.head h2 {
+  font-size: var(--fs-display-lg);
+}
+
+.head h2 .thin {
+  display: inline;
+  font-size: 1em;
+  margin-right: .08em;
+  color: var(--hot);
+}
+
+.head > .thin {
+  font-size: clamp(24px, 2.6vw, 40px);
+  padding-bottom: 6px;
+  color: var(--lilac);
+}
+
+.section--paper .head h2 .thin {
+  color: var(--violet-text);
+}
+
+.section--paper .head > .thin {
+  color: var(--violet-night);
+}
+
+/* Parallaxe et scroll : les sections ne débordent jamais. */
+#teams,
+#gameday,
+#club,
+#join,
+.players {
+  overflow-x: clip;
+}
