@@ -74,6 +74,16 @@ export default defineNuxtConfig({
     strict: true,
   },
 
+  // L'outil d'édition visuelle de Sanity (plus de 200 Ko) ne sert qu'à l'aperçu :
+  // il se charge à la demande, jamais d'avance chez les visiteurs.
+  hooks: {
+    'build:manifest': (manifest) => {
+      for (const item of Object.values(manifest)) {
+        item.dynamicImports = item.dynamicImports?.filter(key => !key.includes('visual-editing'))
+      }
+    },
+  },
+
   eslint: {
     config: { stylistic: true },
   },
