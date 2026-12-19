@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 
-import { assertDeployVariables, bypassToken, environment, sanityProject } from './config/environment'
+import { assertDeployVariables, bypassToken, environment, sanityPreview, sanityProject } from './config/environment'
 import { iconId, iconNames } from './config/icons'
 
 assertDeployVariables()
@@ -134,5 +134,11 @@ export default defineNuxtConfig({
     apiVersion: sanityProject.apiVersion,
     useCdn: false,
     perspective: 'published',
+    // Aperçu des brouillons dans l'outil Presentation du Studio.
+    visualEditing: sanityPreview && {
+      ...sanityPreview,
+      stega: true,
+      previewMode: { enable: '/api/preview/enable', disable: '/api/preview/disable' },
+    },
   },
 })

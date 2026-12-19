@@ -5,6 +5,7 @@
 const vercelEnvironment = process.env.VERCEL_ENV
 
 const isProduction = vercelEnvironment === 'production'
+const isLocal = !vercelEnvironment
 
 export const environment = {
   isProduction,
@@ -24,6 +25,17 @@ export const sanityProject = {
 
 /** Jeton partagé par la revalidation du cache et son contournement en aperçu. */
 export const bypassToken = process.env.BYPASS_TOKEN ?? ''
+
+const previewToken = process.env.NUXT_SANITY_VISUAL_EDITING_TOKEN ?? ''
+const studioUrl = process.env.NUXT_PUBLIC_SANITY_VISUAL_EDITING_STUDIO_URL ?? ''
+
+/**
+ * Aperçu des brouillons : en production, et en local pour le développer. Ni le
+ * staging ni les aperçus de PR n'y ont droit, même si les variables existent.
+ */
+export const sanityPreview = (isProduction || isLocal) && previewToken && studioUrl && bypassToken
+  ? { token: previewToken, studioUrl }
+  : undefined
 
 /** Sans ces variables, un déploiement servirait un site vide : on l'arrête au build. */
 const requiredOnDeploy = ['NUXT_PUBLIC_SANITY_PROJECT_ID']
