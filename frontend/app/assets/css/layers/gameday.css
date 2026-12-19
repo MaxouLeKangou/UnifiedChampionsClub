@@ -1,0 +1,201 @@
+/* Game day : photo détourée et calendrier. */
+#gameday {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(60% 80% at 30% 40%, var(--violet-bright), var(--hot) 45%, var(--hot-deep));
+}
+
+.deco {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.deco .o1,
+.deco .o2 {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--white) 33%, transparent);
+  border-radius: var(--radius-round);
+  aspect-ratio: 1;
+}
+
+.deco .o1 {
+  width: 120vw;
+  left: -10vw;
+  top: 0;
+}
+
+.deco .o2 {
+  width: 80vw;
+  left: 10vw;
+  top: 20vw;
+}
+
+.x {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(var(--white), var(--white)) center / 100% 1.5px no-repeat, linear-gradient(var(--white), var(--white)) center / 1.5px 100% no-repeat;
+}
+
+.x1 {
+  right: 7%;
+  top: 3%;
+}
+
+.x2 {
+  left: 54%;
+  top: 14%;
+}
+
+.x3 {
+  right: 5%;
+  bottom: 8%;
+}
+
+.squad {
+  align-self: end;
+  container-type: inline-size;
+  min-width: 0;
+  padding: 110px 0 10px;
+}
+
+.squad .tag {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: max-content;
+  margin: 0 0 6px var(--gutter);
+  rotate: -4deg;
+  font-size: 8cqw;
+  color: var(--white);
+}
+
+.squad img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 36px color-mix(in srgb, var(--violet-shadow) 60%, transparent));
+}
+
+.squad h2 {
+  position: relative;
+  z-index: 2;
+  margin: -31cqw 0 0 var(--gutter);
+  font-size: var(--title-size, 31cqw);
+  color: var(--white);
+  text-shadow: 0 10px 40px color-mix(in srgb, var(--violet-glow) 67%, transparent);
+}
+
+.schedule {
+  position: relative;
+  z-index: 5;
+  container-type: inline-size;
+  min-width: 0;
+  padding: var(--s5) var(--gutter) 70px;
+}
+
+.schedule > .thin {
+  margin-bottom: var(--s5);
+  color: var(--white);
+  font-size: clamp(30px, 3.4vw, 54px);
+}
+
+.schedule ol,
+.schedule > .empty {
+  margin-bottom: var(--s5);
+}
+
+.schedule li {
+  border-top: 2px solid color-mix(in srgb, var(--white) 69%, transparent);
+  background: linear-gradient(var(--white), var(--white)) 0 0 / 0 100% no-repeat;
+  transition: background-size .35s var(--ease), color .25s;
+}
+
+.schedule li:hover {
+  background-size: 100% 100%;
+  color: var(--violet-hover);
+}
+
+.schedule li .row {
+  display: grid;
+  grid-template-columns: clamp(86px, 21cqw, 128px) minmax(0, 1fr) 22px;
+  gap: var(--s3);
+  align-items: center;
+  padding: 14px 12px;
+}
+
+.schedule li b {
+  display: block;
+  white-space: nowrap;
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: clamp(19px, 6.4cqw, 42px);
+  line-height: 1;
+}
+
+.schedule li span {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.schedule li .ico {
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  translate: -6px 6px;
+  transition: opacity .25s, translate .3s;
+}
+
+.schedule li:hover .ico,
+.schedule li a:focus-visible .ico {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (hover: none) {
+  .schedule li .ico {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (min-width: 860px) {
+  #gameday {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .deco .o1 {
+    width: 52vw;
+    left: 2vw;
+    top: -8vw;
+  }
+
+  .deco .o2 {
+    width: 34vw;
+    left: 11vw;
+    top: 1vw;
+  }
+
+  .x1 {
+    left: 44%;
+    right: auto;
+    top: 6%;
+  }
+
+  .squad {
+    padding-bottom: 34px;
+  }
+
+  .schedule {
+    align-self: center;
+    padding: 70px var(--gutter) 70px 20px;
+  }
+}
