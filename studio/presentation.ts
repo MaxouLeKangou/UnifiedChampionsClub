@@ -35,6 +35,7 @@ export const presentationOptions: PresentationPluginOptions = {
     mainDocuments: defineDocuments([
       { route: '/', filter: `_type == "homepage"` },
       { route: '/teams/:slug', filter: `_type == "game" && slug.current == $slug` },
+      { route: '/shop/:slug', filter: `_type == "product" && slug.current == $slug` },
       { route: '/:slug', filter: `_type == "legalPage" && slug.current == $slug` },
     ]),
     locations: {
@@ -42,6 +43,16 @@ export const presentationOptions: PresentationPluginOptions = {
       squad: gameLocations('name', 'game.slug.current'),
       player: gameLocations('nickname', 'squad.game.slug.current'),
       match: gameLocations('opponent', 'squad.game.slug.current'),
+      product: defineLocations({
+        select: { title: 'name', slug: 'slug.current' },
+        resolve: document => ({
+          locations: [
+            ...(document?.slug ? [{ title: document.title || 'Produit', href: `/shop/${document.slug}` }] : []),
+            { title: 'Boutique', href: '/shop' },
+            home,
+          ],
+        }),
+      }),
       news: homeOnly,
       homepage: homeOnly,
       siteSettings: homeOnly,
