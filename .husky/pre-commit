@@ -1,0 +1,9 @@
+# Aucun commit directement sur main ou staging : on travaille sur une branche (feat/..., fix/...).
+branche=$(git symbolic-ref --short -q HEAD)
+case "$branche" in
+  main|staging)
+    echo "Commit refuse sur '$branche'. Cree une branche de travail : pnpm newBranch feat/mon-sujet" >&2
+    exit 1
+    ;;
+esac
+pnpm exec lint-staged

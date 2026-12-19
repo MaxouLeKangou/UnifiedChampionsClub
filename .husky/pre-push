@@ -1,0 +1,11 @@
+# Aucun push direct vers main ou staging : on pousse une branche et on ouvre une pull request.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/staging)
+      echo "Push direct refuse vers '${remote_ref#refs/heads/}'. Pousse ta branche de travail et ouvre une pull request." >&2
+      exit 1
+      ;;
+  esac
+done
+# Les controles sont gratuits en local : on les fait ici plutot que dans GitHub Actions.
+pnpm typecheck && pnpm test
