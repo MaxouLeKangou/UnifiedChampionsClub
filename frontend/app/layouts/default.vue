@@ -10,6 +10,10 @@ const { data: settings } = await useSiteSettings()
     >
       Aller au contenu
     </a>
+    <i
+      class="progress"
+      aria-hidden="true"
+    />
     <slot />
     <Footer :settings="settings" />
   </div>
