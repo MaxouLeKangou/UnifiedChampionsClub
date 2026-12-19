@@ -1,0 +1,336 @@
+/* En-tête d'une page de jeu : mot géant, visuel en fenêtre oblique et titre. */
+.t-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 84px var(--gutter) 50px;
+  background: radial-gradient(70% 90% at 72% 40%, var(--team-violet), var(--ink) 75%);
+}
+
+.t-hero .nav {
+  left: var(--gutter);
+}
+
+.t-hero .nav .chip {
+  order: 4;
+}
+
+.t-word {
+  display: none;
+}
+
+/* Visuel : une fenêtre oblique posée sur le bas de l'en-tête, jamais flottante. */
+.keyart {
+  --mx: 0;
+  --my: 0;
+
+  position: relative;
+  order: 1;
+  width: calc(100% + 2 * var(--gutter));
+  margin: 0 calc(-1 * var(--gutter));
+  height: min(136vw, 640px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.keyart::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: auto 0 0;
+  height: 6px;
+  background: var(--hot);
+}
+
+.keyart img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+  pointer-events: none;
+}
+
+.ka-bg {
+  position: absolute;
+  inset: 0;
+  opacity: .34;
+  filter: blur(2px) saturate(1.2);
+  scale: 1.08;
+  translate: calc(var(--mx) * -10px) calc(var(--my) * -8px);
+  transition: translate .5s var(--ease);
+  mask-image: linear-gradient(transparent, #000 22%);
+}
+
+.ka-edge,
+.ka-win {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 12%;
+  bottom: 0;
+  clip-path: polygon(7% 0, 100% 9%, 100% 100%, 0 100%);
+  animation: ka-open .9s var(--ease) both;
+}
+
+.ka-edge {
+  z-index: 1;
+  background: var(--hot);
+  translate: -14px 0;
+}
+
+.ka-win {
+  z-index: 2;
+  width: 104%;
+  height: 88%;
+  animation-delay: .12s;
+  translate: calc(var(--mx) * 12px) calc(var(--my) * 6px);
+  transition: translate .5s var(--ease);
+}
+
+.ka-win img {
+  object-position: var(--focus-x, 50%) var(--focus-y, 50%);
+}
+
+@keyframes ka-open {
+  from {
+    clip-path: polygon(7% 0, 7% 9%, 0 100%, 0 100%);
+  }
+}
+
+.keyart .concept {
+  position: absolute;
+  z-index: 6;
+  left: var(--gutter);
+  top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--lilac);
+  text-shadow: 0 1px 6px var(--ink);
+}
+
+.keyart .concept i {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--hot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hot) 20%, transparent);
+}
+
+.t-words {
+  position: relative;
+  z-index: 3;
+  order: 2;
+  width: 100%;
+  margin-top: var(--s6);
+  text-shadow: 0 4px 24px var(--ink);
+}
+
+.t-words .tag {
+  display: block;
+  width: max-content;
+  margin-bottom: 14px;
+  rotate: -6deg;
+  font-size: clamp(30px, 3.6vw, 52px);
+  color: var(--tag-soft);
+  text-shadow: 0 2px 10px color-mix(in srgb, var(--ink) 80%, transparent);
+}
+
+.t-words h1 {
+  font-size: clamp(72px, 12vw, 180px);
+  line-height: .82;
+}
+
+.t-words h1 span {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.t-squads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: 24px 0 22px;
+}
+
+.t-squads b {
+  width: 100%;
+  font-size: 28px;
+}
+
+.t-squads a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  box-shadow: inset 0 0 0 2px var(--hot);
+  transition: background .25s;
+}
+
+.t-squads a:hover {
+  background: var(--hot-fill);
+}
+
+.t-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  text-shadow: none;
+}
+
+/* Ton « hot » : un violet plus vif. Ton « paper » : page claire. */
+.team.hot .t-hero {
+  background: radial-gradient(70% 90% at 72% 40%, var(--team-hot), var(--team-hot-deep) 78%);
+}
+
+.team.paper .t-hero {
+  background: var(--lavender);
+  color: var(--ink);
+}
+
+.team.paper .t-words,
+.team.paper .t-words .tag {
+  text-shadow: none;
+}
+
+.team.paper .t-words .tag {
+  color: var(--violet-text);
+}
+
+.team.paper .brand {
+  color: var(--ink);
+}
+
+.team.paper .t-hero .btn--line {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+}
+
+.team.paper .t-squads a {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.team.paper .t-squads a:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.team.paper .ka-bg {
+  opacity: .2;
+  mix-blend-mode: multiply;
+}
+
+.team.paper .ka-edge {
+  background: var(--ink);
+}
+
+.team.paper .keyart .concept {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+@media (min-width: 860px) {
+  .t-hero {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-start;
+    min-height: max(700px, min(100svh, 960px));
+    padding: 120px var(--gutter) 60px;
+  }
+
+  .t-hero .nav .chip {
+    order: 0;
+  }
+
+  .t-word {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    left: var(--gutter);
+    top: 104px;
+    font-size: min(12.4vw, 205px);
+    font-weight: 900;
+    font-style: italic;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    line-height: .8;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--white) 19%, transparent);
+    pointer-events: none;
+  }
+
+  .team.paper .t-word {
+    -webkit-text-stroke-color: color-mix(in srgb, var(--ink) 19%, transparent);
+  }
+
+  .keyart {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 0 auto;
+    width: min(60vw, 980px);
+    height: auto;
+    margin: 0;
+  }
+
+  .keyart .concept {
+    left: auto;
+    right: var(--gutter);
+    top: auto;
+    bottom: 18px;
+    color: var(--white);
+    text-shadow: 0 1px 8px color-mix(in srgb, var(--ink) 80%, transparent);
+  }
+
+  .team.paper .keyart .concept {
+    color: var(--white);
+  }
+
+  .ka-bg {
+    mask-image: linear-gradient(90deg, transparent, #000 35%), linear-gradient(transparent, #000 18%);
+    mask-composite: intersect;
+  }
+
+  .ka-edge,
+  .ka-win {
+    left: 28%;
+    right: 0;
+    top: 16%;
+    bottom: 0;
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .ka-win {
+    width: 72%;
+    height: 84%;
+  }
+
+  .t-words {
+    order: 0;
+    width: min(56vw, 860px);
+    margin-top: 0;
+  }
+
+  .t-squads b {
+    width: auto;
+    margin-right: 12px;
+    font-size: 34px;
+  }
+}
