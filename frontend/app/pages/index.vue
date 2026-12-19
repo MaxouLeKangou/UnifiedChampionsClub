@@ -26,6 +26,7 @@ useHead({
 
 <template>
   <div>
+    <Intro />
     <Hero
       v-if="homepage?.hero"
       :hero="homepage.hero"

@@ -18,6 +18,8 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'fr' },
       meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/logos/lion-violet.svg' }],
+      // Avant le premier affichage : une intro déjà vue ne doit pas clignoter.
+      script: [{ innerHTML: 'try{sessionStorage.getItem(\'ucIntro\')&&document.documentElement.classList.add(\'seen\')}catch(e){}' }],
     },
   },
 
