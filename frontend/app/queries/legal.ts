@@ -5,3 +5,9 @@ export const legalPageQuery = defineQuery(`*[_type == "legalPage" && slug.curren
   "body": coalesce(body, []),
   updatedAt
 }`)
+
+export const legalPagesQuery = defineQuery(`*[_type == "legalPage" && defined(slug.current)]{
+  "slug": slug.current,
+  title,
+  body
+}`)
