@@ -1,0 +1,44 @@
+/* 07 · SCROLL FX — entrées et profondeur au scroll (activées par main.js via .fx) */
+
+/* ---------- scroll motion (only when the script adds .fx) ---------- */
+#teams,#gameday,#club,#join,.players{overflow-x:clip}
+.progress{position:fixed;z-index:50;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--hot),#e6a6ff);transform-origin:0 50%;scale:0 1;pointer-events:none}
+.fx [data-fx]:not(.in){opacity:0}
+.fx [data-fx].in{animation:fx-up .9s cubic-bezier(.16,.9,.2,1) var(--d,0s) backwards}
+.fx [data-fx=left].in{animation-name:fx-left;animation-duration:1.1s}
+.fx [data-fx=right].in{animation-name:fx-right}
+.fx [data-fx=mask].in{animation-name:fx-mask}
+.fx [data-fx=wipe].in{animation-name:fx-wipe;animation-duration:1.1s;animation-timing-function:cubic-bezier(.6,0,.2,1)}
+.fx [data-fx=pop].in{animation-name:fx-pop;animation-timing-function:cubic-bezier(.2,1.5,.4,1)}
+.fx [data-fx=land].in{animation-name:fx-land;animation-duration:1.15s;animation-timing-function:linear}
+.fx [data-fx=rise].in{animation:fx-rise 1.3s cubic-bezier(.65,0,.2,1) var(--d,0s) backwards}
+@keyframes fx-rise{from{clip-path:inset(100% 0 0 0);scale:1.05;transform-origin:50% 100%}to{clip-path:inset(0 0 0 0)}}
+.fx [data-fx=photo].in{animation-name:fx-photo;animation-duration:1.2s}
+.fx [data-fx=card].in{animation-name:fx-fade;animation-duration:.01s}
+.fx [data-fx=card].in .win,.fx li[data-fx=card].in figure{animation:fx-curtain 1s cubic-bezier(.7,0,.2,1) var(--d,0s) backwards}
+.fx [data-fx=card].in .win .bg,.fx li[data-fx=card].in img{animation:fx-zoom 1.6s cubic-bezier(.16,.9,.2,1) var(--d,0s) backwards}
+.fx [data-fx=card].in .under,.fx li[data-fx=card].in figcaption{animation:fx-up .8s cubic-bezier(.16,.9,.2,1) calc(var(--d,0s) + .45s) backwards}
+.fx [data-fx=card].in .art .tag{animation:fx-wipe .7s ease-out calc(var(--d,0s) + .75s) backwards}
+.fx [data-fx=card].in h3 span{animation:fx-up .8s cubic-bezier(.16,.9,.2,1) calc(var(--d,0s) + .5s) backwards}
+.fx [data-fx=card].in h3 span+span{animation-delay:calc(var(--d,0s) + .58s)}
+@keyframes fx-up{from{opacity:0;translate:0 56px}}
+@keyframes fx-left{from{opacity:0;translate:-120px 0}}
+@keyframes fx-right{from{opacity:0;translate:110px 0}}
+@keyframes fx-mask{from{clip-path:inset(100% -15% -25% -15%);translate:0 45%}to{clip-path:inset(-30% -15% -25% -15%);translate:0 0}}
+@keyframes fx-wipe{from{clip-path:inset(-35% 100% -35% -6%)}to{clip-path:inset(-35% -10% -35% -6%)}}
+@keyframes fx-pop{from{opacity:0;scale:.4;rotate:-34deg}}
+@keyframes fx-photo{from{opacity:0;translate:70px 90px;rotate:9deg}}
+@keyframes fx-fade{from{opacity:0}}
+@keyframes fx-curtain{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fx-zoom{from{scale:1.45}}
+.fx [data-fx=card].in .cut{animation:fx-burst 1s cubic-bezier(.2,1.2,.3,1) calc(var(--d,0s) + .55s) backwards}
+@keyframes fx-burst{from{opacity:0;translate:0 12%;scale:.9}}
+/* depth: hero layers, poster columns and club photo move through Locomotive Scroll (data-scroll-speed, set in fx.js); the rest follow --k / --p / --g */
+.fx .band>div{translate:var(--x,0px) 0}
+.fx .art .key{scale:1.1;translate:0 calc(var(--k,0) * -14px)}
+.fx .poster:hover .key,.fx .poster:focus-visible .key{scale:1.16}
+.fx .squad h2{translate:calc(var(--k,0) * 3vw) 0}
+.fx #join h2{scale:calc(.72 + var(--g,1) * .28)}
+.fx .team:not([hidden]) .t-words h1 span{animation:fx-up .8s cubic-bezier(.16,.9,.2,1) .15s backwards}
+.fx .team:not([hidden]) .t-words h1 span+span{animation-delay:.25s}
+@keyframes fx-land{0%{opacity:0;transform:translateY(-190px) rotate(-2deg);animation-timing-function:cubic-bezier(.5,0,1,.6)}38%{opacity:1;transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}58%{transform:translateY(-16px);animation-timing-function:ease-in}76%{transform:translateY(4px);animation-timing-function:ease-out}100%{transform:none}}
