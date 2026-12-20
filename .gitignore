@@ -1,0 +1,12 @@
+# Matériel local : jamais commité.
+/claude/
+/CLAUDE.local.md
+
+node_modules/
+.nuxt/
+.output/
+.vercel/
+.env
+.env.*
+*.log
+.DS_Store

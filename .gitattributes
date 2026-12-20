@@ -1,0 +1,4 @@
+# Fins de ligne identiques sur tous les postes.
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
