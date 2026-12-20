@@ -1,0 +1,30 @@
+/* 06 · ENTRÉE — « PRÊTS ? » → « GAME ! » : l'écran se déchire, les lettres tombent, la photo percute. Jouée une seule fois. */
+.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--ink);overflow:hidden;cursor:pointer;animation:tear .6s cubic-bezier(.76,0,.2,1) 1.35s forwards,introbg 0s linear .62s forwards}
+.intro b{grid-area:1/1;font-style:italic;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:min(30vw,40svh);line-height:.9;white-space:nowrap}
+.intro .i1{color:var(--hot);animation:ready .6s cubic-bezier(.2,.9,.2,1) .12s both,gone 0s linear .62s forwards}
+.intro .i2{color:var(--ink);opacity:0;animation:go .75s cubic-bezier(.2,1.4,.3,1) .62s both}
+.intro::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:flash .5s ease-out .62s both;mix-blend-mode:overlay}
+@keyframes ready{0%{opacity:0;scale:1.6}25%{opacity:1;scale:1}45%{translate:-1.2vw 0}60%{translate:1vw 0}100%{opacity:1;scale:1.02;translate:0 0}}
+@keyframes go{0%{opacity:0;scale:2.4;rotate:-5deg}35%{opacity:1;scale:.96;rotate:-3deg}100%{opacity:1;scale:1;rotate:-3deg}}
+@keyframes introbg{to{background:var(--hot)}}
+@keyframes tear{from{clip-path:polygon(0 0,140% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,-35% 100%,0 100%)}}
+@keyframes gone{to{opacity:0}}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.hero{animation:shake .45s linear 1.35s both}
+@keyframes shake{0%,100%{translate:0 0}15%{translate:-9px 5px}30%{translate:8px -6px}45%{translate:-6px -4px}60%{translate:5px 4px}80%{translate:-2px 1px}}
+.hero .wall i{display:inline-block;animation:drop .75s cubic-bezier(.3,1.55,.5,1) calc(1.75s + var(--n) * .05s) both}
+@keyframes drop{from{transform:translateY(-135%) rotate(-7deg);opacity:0}}
+.hero .shot{animation:fade .9s ease-out 1.6s both}
+.hero .shot img{animation:impact 1.5s cubic-bezier(.2,.8,.2,1) 1.6s both}
+@keyframes impact{from{scale:1.22;filter:brightness(1.7) blur(5px)}}
+.hero h1 span b{animation:up .8s cubic-bezier(.16,.9,.2,1) 2.2s both}
+.hero h1 span+span b{animation-delay:2.3s}
+.hero>.tag{animation:write .7s ease-out 2.7s both}
+.hero .next,.hero .nav{animation:fade .8s ease 2.5s both}
+@keyframes up{from{transform:translateY(112%)}}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+@keyframes fade{from{opacity:0}}
+.seen .intro{display:none}
+.seen .hero{animation:none}
+.seen .hero *{animation-delay:0s!important}
+@media(prefers-reduced-motion:reduce){.intro{display:none}.hero,.hero *{animation:none!important}}
