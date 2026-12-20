@@ -1,0 +1,9 @@
+/* 02 · TYPE — les trois voix du site : display condensé, serif fin, écriture à la main */
+.big{font-style:italic;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;letter-spacing:-.012em}
+.big>span,.big>em{display:block}
+/* serif fin (Bodoni Moda italique) : toujours en accent, jamais en texte courant */
+.thin,.serif{font-family:var(--font-fine);font-style:italic;font-weight:450;font-stretch:normal;font-variation-settings:'opsz' 44;text-transform:none;letter-spacing:-.01em;line-height:1.05}
+.tag{font-family:var(--font-hand);line-height:1;white-space:nowrap;pointer-events:none;text-transform:none;font-style:normal}
+/* petit titre condensé (noms, étiquettes) */
+.label{font-style:italic;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:1}
+.note{max-width:62ch;font-size:var(--fs-lead);line-height:1.45;color:var(--soft)}
