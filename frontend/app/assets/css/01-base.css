@@ -1,0 +1,15 @@
+/* 01 · BASE — reset et éléments nus */
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);overflow-x:clip}
+body{background:var(--ink);color:var(--paper);font:400 var(--fs-body)/1.55 var(--font);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+[hidden]{display:none!important}
+body.menu-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Lenis (Locomotive Scroll) does the smoothing: the browser must not add its own */
+html.lenis{scroll-behavior:auto}
