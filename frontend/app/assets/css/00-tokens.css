@@ -1,0 +1,51 @@
+/* ==========================================================================
+   00 · TOKENS — la seule source des couleurs, espacements, typo, mouvements.
+   Mobile first : les valeurs ci-dessous sont celles du mobile, les @media
+   (min-width) des fichiers suivants ne font que enrichir.
+   Breakpoints : sm 560 · md 860 · lg 1100 · xl 1440
+   ========================================================================== */
+@font-face{font-family:Fine;src:url(/f/fine.woff2) format('woff2');font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:Arc;src:url(/f/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Arc;font-style:italic;src:url(/f/archivo-latin-standard-italic.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Tag;src:url(/f/tag.woff2) format('woff2');font-display:swap}
+
+:root{
+  /* couleur */
+  --ink:#0a0612;          /* fond sombre */
+  --ink-2:#1d0e31;
+  --paper:#f1edf7;        /* fond clair */
+  --hot:#b92cf5;          /* violet signature */
+  --hot-deep:#7712bd;
+  --soft:#b7acca;         /* texte secondaire sur sombre */
+  --lilac:#d9c6f5;
+  --violet-text:#7a0fb0;  /* violet lisible sur fond clair */
+  --muted-on-paper:#4a3a63;
+  --line:#ffffff22;
+
+  /* espacement : échelle de 4 px */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --gutter:clamp(16px,4vw,64px);     /* marge latérale de page */
+  --section:clamp(64px,9vw,140px);   /* respiration verticale entre sections */
+  --gap:clamp(10px,1.4vw,22px);      /* écart entre cartes */
+  --edge:0px;                        /* bandeau vertical du hero (desktop) */
+
+  /* typo */
+  --font:Arc,system-ui,sans-serif;
+  --font-fine:Fine,'Bodoni Moda',Didot,serif;
+  --font-hand:Tag,cursive;
+  --fs-body:16px;--fs-sm:14px;--fs-xs:12px;
+  --fs-lead:clamp(17px,1.3vw,19px);
+  --fs-display-xl:clamp(90px,20vw,330px);   /* Rejoins le club */
+  --fs-display-lg:clamp(68px,11vw,180px);   /* titres de section */
+  --fs-display-md:clamp(52px,8vw,110px);    /* titres d'équipe */
+  --fs-display-sm:clamp(26px,3vw,40px);     /* sous-titres, bandeaux */
+  --fs-title:clamp(22px,2vw,30px);          /* noms de produit, de joueur */
+
+  /* mouvement */
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-io:cubic-bezier(.7,0,.2,1);
+
+  /* hauteurs d'éléments */
+  --chip-w:50px;--chip-h:62px;
+}
+@media(min-width:860px){:root{--edge:44px;--chip-w:64px;--chip-h:78px}}
