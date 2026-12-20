@@ -5,6 +5,7 @@ useHead({
     { rel: 'preload', as: 'image', href: '/img/hero-m.webp', media: '(max-width:860px)' },
   ],
 })
+useShowcase()
 </script>
 
 <template>

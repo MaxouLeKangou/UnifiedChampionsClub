@@ -11,6 +11,7 @@ if (!game) throw createError({ statusCode: 404, statusMessage: 'Page introuvable
 
 const others = games.filter((item) => item !== game)
 useHead({ title: `${game.name} · Unified Champions Club` })
+useShowcase({ isTeam: true })
 </script>
 
 <template>
